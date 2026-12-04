@@ -18,6 +18,7 @@ set(MINHOOK_DIR     "${CMAKE_CURRENT_SOURCE_DIR}/supports/minHook_debug_x64")
 # ---------------------------------------------------------------------------
 add_library(HaloForCS2 SHARED
         dll_main.cpp
+        dll_main.h
 
         # ImGui 核心
         ${IMGUI_DIR}/imgui.cpp
@@ -28,9 +29,11 @@ add_library(HaloForCS2 SHARED
         # ImGui 后端（Win32 窗口 + D3D11 渲染）
         ${IMGUI_IMPL_DIR}/imgui_impl_win32.cpp
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
+        halo/menu/menuBase.cpp
 )
 
 target_include_directories(HaloForCS2 PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}
         ${IMGUI_DIR}
         ${IMGUI_IMPL_DIR}
         ${MINHOOK_DIR}/include

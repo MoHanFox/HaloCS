@@ -1,5 +1,5 @@
-#include <windows.h>
-#include <d3d11.h>
+#include "dll_main.h"
+
 #include <MinHook.h>
 #include <imgui.h>
 #include <imgui_impl_win32.h>
@@ -10,17 +10,13 @@
 bool initialised = false;
 
 // 挂载 Present
-void create();
-HRESULT remove(IDXGISwapChain* _this, UINT a, UINT b);
 void* orign_present_ptr = nullptr;
-using Present = HRESULT (__stdcall*)(IDXGISwapChain* _this, UINT, UINT);
-long __stdcall halo_present(IDXGISwapChain* _this, UINT a, UINT b);
 
 // 3D11 for ImGUI
 static ID3D11Device* g_Device = nullptr;
 static IDXGISwapChain* g_SwapChain = nullptr;
-static ID3D11DeviceContext* g_DeviceContext = nullptr;
-static ID3D11RenderTargetView* g_DeviceView = nullptr;
+ID3D11DeviceContext* g_DeviceContext = nullptr;
+ID3D11RenderTargetView* g_DeviceView = nullptr;
 static ID3D11Texture2D* g_BackBuffer = nullptr;
 static HWND g_HWND = nullptr;
 
@@ -31,7 +27,7 @@ extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 // DLL 卸载：按钮只置个标志，真正 FreeLibrary 放到独立线程里做，
 // 否则在游戏的渲染线程上把自己解映射掉，返回时就踩空了
 static HMODULE g_hModule = nullptr;
-static bool unload_requested = false;
+bool unload_requested = false;
 
 static DWORD WINAPI UnloadThread(LPVOID) {
     Sleep(200);             // 等当前这一帧彻底从 DLL 里退出去
@@ -95,24 +91,9 @@ long __stdcall halo_present(IDXGISwapChain* _this, UINT a, UINT b) {
 
     // RTV 没建出来就别往下画
     if (!g_DeviceView) { return ((Present)orign_present_ptr)(_this, a, b); }
-    // UI Demo
 
-    ImGui_ImplDX11_NewFrame();
-    ImGui_ImplWin32_NewFrame();
-
-    ImGui::NewFrame();
-
-    ImGui::Begin("GUI");
-    ImGui::Text("Hello, MOHAN. First trying.");
-    if (ImGui::Button("Unload DLL")) { unload_requested = true; }
-    ImGui::End();
-
-    //ImGui::EndFrame();  Render 会自动结束关键帧
-    ImGui::Render();
-    //
-
-    g_DeviceContext->OMSetRenderTargets(1, &g_DeviceView, nullptr);
-    ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+    // 菜单渲染（menuBase.cpp）
+    RenderMenu();
 
     // 点了卸载按钮：先把这一帧正常呈现出去（这时 trampoline 还有效），再摘钩、清资源、另起线程卸载
     if (unload_requested) {
