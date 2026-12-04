@@ -66,3 +66,15 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# ---------------------------------------------------------------------------
+# 本项目例外：MinHook 的预编译库必须入库，否则 clone 下来无法构建
+# ---------------------------------------------------------------------------
+!supports/minHook_debug_x64/lib/*.a
+!supports/minHook_debug_x64/bin/*.dll
+
+# IDE
+.idea/
+
+# 本地临时目录
+.smoke/
