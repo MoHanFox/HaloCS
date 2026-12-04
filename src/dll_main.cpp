@@ -1,5 +1,7 @@
 #include "dll_main.h"
 
+#include "halo/api/api.h"
+
 #include <MinHook.h>
 #include <imgui.h>
 #include <imgui_impl_win32.h>
@@ -104,6 +106,8 @@ long __stdcall halo_present(IDXGISwapChain* _this, UINT a, UINT b) {
 }
 
 void create() {
+    InitApi();      // 注入初始化接口
+
     // 自己建个隐藏窗口来建临时交换链。别用 GetForegroundWindow：
     // 注入时前台窗口可能不属于本进程，独占全屏下也会让创建设备直接失败。
     WNDCLASSEXW wc{};

@@ -19,6 +19,8 @@ set(MINHOOK_DIR     "${CMAKE_CURRENT_SOURCE_DIR}/src/supports/minHook_debug_x64"
 add_library(HaloForCS2 SHARED
         src/dll_main.cpp
         src/dll_main.h
+        src/halo/api/api.cpp
+        src/halo/api/api.h
 
         # ImGui 核心
         ${IMGUI_DIR}/imgui.cpp
