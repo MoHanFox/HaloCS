@@ -10,6 +10,7 @@
 
 // Halo
 bool initialised = false;
+static bool api_ready = false;
 
 // 挂载 Present
 void* orign_present_ptr = nullptr;
@@ -72,8 +73,13 @@ long __stdcall halo_present(IDXGISwapChain* _this, UINT a, UINT b) {
         }
     }
 
-    // 初始化没成功就直接透传，否则下面会解引用空指针
-    if (!initialised) { return ((Present)orign_present_ptr)(_this, a, b); }
+    // api 只初始化一次；失败说明 client.dll 都不在，这个进程里没有意义
+    if (!api_ready) { api_ready = InitApi(); }
+    if (!api_ready) { return remove(_this, a, b); }
+
+    // 初始化失败给约 1 秒宽限，避免第一帧的瞬时失败就把自己卸掉
+    static int attempts = 0;
+    if (!initialised && ++attempts > 60) { return remove(_this, a, b); }
 
     // 切分辨率/切全屏会触发 ResizeBuffers，后缓冲换成新纹理，指针变了就重建 RTV
     ID3D11Texture2D* buf = nullptr;
@@ -106,9 +112,7 @@ long __stdcall halo_present(IDXGISwapChain* _this, UINT a, UINT b) {
 }
 
 void create() {
-    InitApi();      // 注入初始化接口
-
-    // 自己建个隐藏窗口来建临时交换链。别用 GetForegroundWindow：
+    // 自己建个隐藏窗口来建临时交换链：
     // 注入时前台窗口可能不属于本进程，独占全屏下也会让创建设备直接失败。
     WNDCLASSEXW wc{};
     wc.cbSize = sizeof(wc);
@@ -161,7 +165,7 @@ void create() {
 
         g_Device->Release();
         g_SwapChain->Release();
-        g_Device = nullptr;         // 这里只是临时设备，别留野指针
+        g_Device = nullptr;         // 防止悬空指针
         g_SwapChain = nullptr;
     }
 
@@ -178,9 +182,12 @@ HRESULT remove(IDXGISwapChain* _this, UINT a, UINT b) {
     MH_RemoveHook(MH_ALL_HOOKS);
     MH_Uninitialize();
 
-    ImGui_ImplDX11_Shutdown();
-    ImGui_ImplWin32_Shutdown();
-    ImGui::DestroyContext();
+    // 没成功初始化过就别碰 ImGui，否则 Debug 下 IM_ASSERT 会直接把游戏断死
+    if (initialised) {
+        ImGui_ImplDX11_Shutdown();
+        ImGui_ImplWin32_Shutdown();
+        ImGui::DestroyContext();
+    }
 
     if (g_DeviceView) { g_DeviceView->Release(); g_DeviceView = nullptr; }
     if (g_BackBuffer) { g_BackBuffer->Release(); g_BackBuffer = nullptr; }
