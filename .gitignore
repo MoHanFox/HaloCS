@@ -70,8 +70,11 @@ Testing/
 # ---------------------------------------------------------------------------
 # 本项目例外：MinHook 的预编译库必须入库，否则 clone 下来无法构建
 # ---------------------------------------------------------------------------
-!supports/minHook_debug_x64/lib/*.a
-!supports/minHook_debug_x64/bin/*.dll
+!src/supports/minHook_debug_x64/lib/*.a
+!src/supports/minHook_debug_x64/bin/*.dll
+
+# cs2-dumper 生成的 SDK 头文件，不入库
+src/sdk/
 
 # IDE
 .idea/

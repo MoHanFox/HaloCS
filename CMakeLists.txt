@@ -9,16 +9,16 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # ---------------------------------------------------------------------------
 # 第三方依赖路径
 # ---------------------------------------------------------------------------
-set(IMGUI_DIR       "${CMAKE_CURRENT_SOURCE_DIR}/supports/imGUI")
+set(IMGUI_DIR       "${CMAKE_CURRENT_SOURCE_DIR}/src/supports/imGUI")
 set(IMGUI_IMPL_DIR  "${IMGUI_DIR}/impl")
-set(MINHOOK_DIR     "${CMAKE_CURRENT_SOURCE_DIR}/supports/minHook_debug_x64")
+set(MINHOOK_DIR     "${CMAKE_CURRENT_SOURCE_DIR}/src/supports/minHook_debug_x64")
 
 # ---------------------------------------------------------------------------
 # ImGui
 # ---------------------------------------------------------------------------
 add_library(HaloForCS2 SHARED
-        dll_main.cpp
-        dll_main.h
+        src/dll_main.cpp
+        src/dll_main.h
 
         # ImGui 核心
         ${IMGUI_DIR}/imgui.cpp
@@ -29,7 +29,7 @@ add_library(HaloForCS2 SHARED
         # ImGui 后端（Win32 窗口 + D3D11 渲染）
         ${IMGUI_IMPL_DIR}/imgui_impl_win32.cpp
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
-        halo/menu/menuBase.cpp
+        src/halo/menu/menuBase.cpp
 )
 
 target_include_directories(HaloForCS2 PRIVATE
@@ -45,7 +45,7 @@ target_compile_definitions(HaloForCS2 PRIVATE
 )
 
 # 只对自己写的源码开严格警告，避免被 ImGui 的警告刷屏
-set_source_files_properties(dll_main.cpp PROPERTIES
+set_source_files_properties(src/dll_main.cpp PROPERTIES
         COMPILE_OPTIONS "-Wall"
 )
 
