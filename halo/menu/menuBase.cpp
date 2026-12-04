@@ -12,7 +12,7 @@ void RenderMenu() {
     ImGui::NewFrame();
 
     ImGui::Begin("GUI");
-    ImGui::Text("Hello, MOHAN. First trying.");
+    ImGui::Text("Hello, MOHAN.");
     if (ImGui::Button("Unload DLL")) { unload_requested = true; }
     ImGui::End();
 
