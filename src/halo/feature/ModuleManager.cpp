@@ -30,14 +30,6 @@ void ModuleManager::OnTick(void* input, ICUserCmd* cmd, EventType event) {
     }
 }
 
-void ModuleManager::OnSerialize(ICUserCmd* cmd) {
-    if (!cmd) { return; }
-
-    for (auto* module : modules) {
-        if (module->IsEnabled()) { module->OnSerialize(cmd); }
-    }
-}
-
 void ModuleManager::OnRender() {
     for (auto* module : modules) {
         if (module->IsEnabled()) { module->OnRender(); }

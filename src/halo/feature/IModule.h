@@ -28,9 +28,6 @@ class IModule {
         // input = CCSGOInput*，cmd = 命令对象
         // PRE 里 cmd 可能还没生成（甚至为空），POST 里一定建好了
         virtual void OnTick(void* input, ICUserCmd* cmd, EventType event) {}
-        // 命令即将被序列化发给服务端时调用（本地预测已结束）。
-        // 在这里改视角只影响发出去的字节，镜头和移动不受影响。
-        virtual void OnSerialize(ICUserCmd* cmd) {}
         virtual void OnUpdate() {}
         // 在 ImGui 的 NewFrame 和 Render 之间调用
         virtual void OnRender() {}
