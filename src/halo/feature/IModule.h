@@ -21,8 +21,11 @@ class IModule {
         // 分发器
         virtual void OnEnable() {}
         virtual void OnDisable() {}
-        // input = CCSGOInput*，slot = 分槽索引，cmd = 当前 tick 的命令
-        virtual void OnMove(void* input, int slot, ICUserCmd* cmd) {}
+        // input = CCSGOInput*，cmd = 当前 tick 的命令
+        virtual void OnTick(void* input, ICUserCmd* cmd) {}
+        // 引擎每次从命令环里取出一条命令时调用（可能比 tick 更频繁，
+        // 同一条命令会被取好几次，所以这里必须写成幂等的）
+        virtual void OnUpdatePCmd(ICUserCmd* cmd) {}
         virtual void OnUpdate() {}
         // 在 ImGui 的 NewFrame 和 Render 之间调用
         virtual void OnRender() {}

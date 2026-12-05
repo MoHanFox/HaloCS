@@ -20,11 +20,19 @@ void ModuleManager::OnUpdate() {
     }
 }
 
-void ModuleManager::OnMove(void* input, int slot, ICUserCmd* cmd) {
+void ModuleManager::OnTick(void* input, ICUserCmd* cmd) {
     if (!cmd) { return; }
 
     for (auto* module : modules) {
-        if (module->IsEnabled()) { module->OnMove(input, slot, cmd); }
+        if (module->IsEnabled()) { module->OnTick(input, cmd); }
+    }
+}
+
+void ModuleManager::OnUpdatePCmd(ICUserCmd* cmd) {
+    if (!cmd) { return; }
+
+    for (auto* module : modules) {
+        if (module->IsEnabled()) { module->OnUpdatePCmd(cmd); }
     }
 }
 

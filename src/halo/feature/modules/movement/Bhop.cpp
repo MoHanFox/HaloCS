@@ -16,7 +16,7 @@ class Bhop : public IModule {
 public:
     Bhop() : IModule("Bhop") {}
 
-    void OnMove(void* input, int slot, ICUserCmd* cmd) override {
+    void OnTick(void* input, ICUserCmd* cmd) override {
         if (!cmd) { return; }
 
         auto* buttons = cmd->sendButtons();
