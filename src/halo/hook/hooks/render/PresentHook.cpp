@@ -55,10 +55,6 @@ static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
     if (uMsg == WM_INPUT) {
         CursorOnRawInput(lParam);
         if (CursorIsMenuOpen()) { return 0; }
-
-        // 功能模块占用的按键：这条键盘原始输入不给游戏
-        if (CursorShouldSwallowRawInput(lParam)) { return 0; }
-
         return CallWindowProc(g_originWndProc, hwnd, uMsg, wParam, lParam);
     }
 
@@ -84,12 +80,6 @@ static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 
     // 菜单开着时，鼠标和键盘都不外溢到游戏（不然会开枪、会走动）
     if (CursorShouldBlockMessage(uMsg)) { return true; }
-
-    // 单个按键被功能模块占用时，这条消息也不给游戏
-    if ((uMsg == WM_KEYDOWN || uMsg == WM_KEYUP || uMsg == WM_SYSKEYDOWN || uMsg == WM_SYSKEYUP)
-        && CursorIsKeyBlocked(static_cast<int>(wParam))) {
-        return true;
-    }
 
     return CallWindowProc(g_originWndProc, hwnd, uMsg, wParam, lParam);
 }

@@ -13,38 +13,6 @@ static HWND g_hwnd = nullptr;
 static bool g_menuOpen = false;
 static bool g_needCenter = false;
 
-// 被功能模块占用的按键：游戏不该再看到它们
-static bool g_blockedKeys[256] = {};
-static int g_blockedKeyCount = 0;
-
-void CursorBlockKey(int vk, bool blocked) {
-    if (vk <= 0 || vk >= 256) { return; }
-    if (g_blockedKeys[vk] == blocked) { return; }
-
-    g_blockedKeys[vk] = blocked;
-    g_blockedKeyCount += blocked ? 1 : -1;
-}
-
-bool CursorIsKeyBlocked(int vk) {
-    if (vk <= 0 || vk >= 256) { return false; }
-    return g_blockedKeys[vk];
-}
-
-bool CursorShouldSwallowRawInput(LPARAM lParam) {
-    // 没有按键被占用时直接跳过，别为每条 WM_INPUT 都去解析 raw input
-    if (g_blockedKeyCount == 0) { return false; }
-
-    RAWINPUT raw{};
-    UINT size = sizeof(raw);
-    if (GetRawInputData(reinterpret_cast<HRAWINPUT>(lParam), RID_INPUT, &raw, &size, sizeof(RAWINPUTHEADER)) == static_cast<UINT>(-1)) { return false; }
-    if (raw.header.dwType != RIM_TYPEKEYBOARD) { return false; }
-
-    // VKey 为 0xFF 表示无效/伪造的按键，不用管
-    if (raw.data.keyboard.VKey == 0xFF) { return false; }
-
-    return CursorIsKeyBlocked(raw.data.keyboard.VKey);
-}
-
 static float g_x = 0.0f;
 static float g_y = 0.0f;
 

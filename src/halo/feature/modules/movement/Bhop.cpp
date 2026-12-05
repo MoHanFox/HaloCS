@@ -4,30 +4,43 @@
 #include "src/halo/api/api.h"
 #include "src/halo/api/interface/Input.h"
 #include "src/halo/feature/IModule.h"
-#include "src/halo/menu/InputCancel/cursor.h"
 #include "src/halo/menu/InputCancel/keybind.h"
 
 // 连跳：按住触发键 + 站在地上 → 给这一帧的命令塞 IN_JUMP
+//
+// 这里不屏蔽按键，靠"空中清位"制造按下沿：
+//   - 在空中：把 IN_JUMP 从命令里清掉
+//   - 落地那一下：置上 IN_JUMP
+// 引擎看到的是每次落地都有一次新的"按下"，于是自己就连跳了。
 class Bhop : public IModule {
 public:
     Bhop() : IModule("Bhop") {}
 
-    // 连跳开着时，触发键不能给游戏：
-    // 游戏收到跳跃键就会自己判定一次跳跃（且只在按下瞬间），
-    // 会把我们每 tick 写入的 IN_JUMP 覆盖掉，表现就是只跳一下。
-    void OnEnable() override { CursorBlockKey(triggerKey, true); }
-    void OnDisable() override { CursorBlockKey(triggerKey, false); }
-
     void OnMove(void* input, int slot, ICUserCmd* cmd) override {
-        jumping = false;
-
         if (!cmd) { return; }
 
-        const bool keyDown = (GetAsyncKeyState(triggerKey) & 0x8000) != 0;
-        if (!keyDown && !forceJump) { return; }
+        auto* buttons = cmd->sendButtons();
 
-        // 只在地上才跳（空中塞跳跃没意义）
-        if (!IsOnGround()) { return; }
+        // 空中：清掉跳跃位。这一步是连跳的关键——
+        // 不清的话，引擎会把"一直按着"当成没有新按下，只跳一次。
+        if (!IsOnGround()) {
+            cmd->buttonState.held &= ~cmd::IN_JUMP;
+            cmd->buttonState.changed &= ~cmd::IN_JUMP;
+
+            if (buttons) {
+                buttons->held &= ~cmd::IN_JUMP;
+                buttons->changed &= ~cmd::IN_JUMP;
+            }
+
+            jumping = false;
+            return;
+        }
+
+        // 在地上：按住触发键（或者开了 Force jump）才跳
+        if (!forceJump && !(GetAsyncKeyState(triggerKey) & 0x8000)) {
+            jumping = false;
+            return;
+        }
 
         jumping = true;
 
@@ -35,10 +48,8 @@ public:
         cmd->buttonState.held |= cmd::IN_JUMP;
         cmd->buttonState.changed |= cmd::IN_JUMP;
 
-        // 要发给服务端的 protobuf：
-        // held 表示"按着"，changed（buttonstate2）才是"刚按下"这个沿，
-        // 跳跃判定用的是后者。
-        if (auto* buttons = cmd->sendButtons()) {
+        // 要发给服务端的 protobuf：held 是"按着"，changed 是"刚按下"这个沿
+        if (buttons) {
             buttons->has_bits |= 0x1;
             buttons->held |= cmd::IN_JUMP;
             buttons->changed |= cmd::IN_JUMP;
@@ -50,11 +61,7 @@ public:
 
         // 触发键：点 Bind 之后按任意键（ESC 取消）
         const int captured = KeyBindTake(this);
-        if (captured != 0) {
-            CursorBlockKey(triggerKey, false);      // 旧键放开
-            triggerKey = captured;
-            if (IsEnabled()) { CursorBlockKey(triggerKey, true); }
-        }
+        if (captured != 0) { triggerKey = captured; }
 
         char name[16] = {};
         KeyBindName(triggerKey, name, sizeof(name));
