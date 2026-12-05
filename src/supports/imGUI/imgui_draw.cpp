@@ -4144,7 +4144,7 @@ void ImFontAtlasTextureBlockConvert(const unsigned char* src_pixels, ImTextureFo
 }
 
 // Source buffer may be written to (used for in-place mods).
-// Post-process hooks may eventually be added here.
+// Post-process hook may eventually be added here.
 void ImFontAtlasTextureBlockPostProcess(ImFontAtlasPostProcessData* data)
 {
     // Multiply operator (legacy)
@@ -6092,7 +6092,7 @@ static ImFontGlyph* ImFontBaked_BuildLoadGlyph(ImFontBaked* baked, ImWchar codep
         return NULL;
     }
 
-    // User remapping hooks
+    // User remapping hook
     ImWchar src_codepoint = codepoint;
     int src_font_idx = -1, src_glyph_idx = -1;
     ImFontAtlas_FontHookRemapCodepoint(atlas, font, codepoint, &src_codepoint, &src_font_idx, &src_glyph_idx);
@@ -6137,7 +6137,7 @@ static ImFontGlyph* ImFontBaked_BuildLoadGlyph(ImFontBaked* baked, ImWchar codep
             glyph_buf.Codepoint = codepoint;
             if (!loader->FontBakedLoadGlyph(atlas, src, baked, loader_user_data_p, glyph_index, &glyph_buf, NULL))
                 continue;
-            // FIXME: Add hooks for e.g. #7962
+            // FIXME: Add hook for e.g. #7962
             glyph_buf.SourceIdx = src_n;
             return ImFontAtlasBakedAddFontGlyph(atlas, baked, src, &glyph_buf);
         }

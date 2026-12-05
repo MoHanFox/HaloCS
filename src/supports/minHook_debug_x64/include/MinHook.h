@@ -149,28 +149,28 @@ extern "C" {
     // Enables an already created hook.
     // Parameters:
     //   pTarget [in] A pointer to the target function.
-    //                If this parameter is MH_ALL_HOOKS, all created hooks are
+    //                If this parameter is MH_ALL_HOOKS, all created hook are
     //                enabled in one go.
     MH_STATUS WINAPI MH_EnableHook(LPVOID pTarget);
 
     // Disables an already created hook.
     // Parameters:
     //   pTarget [in] A pointer to the target function.
-    //                If this parameter is MH_ALL_HOOKS, all created hooks are
+    //                If this parameter is MH_ALL_HOOKS, all created hook are
     //                disabled in one go.
     MH_STATUS WINAPI MH_DisableHook(LPVOID pTarget);
 
     // Queues to enable an already created hook.
     // Parameters:
     //   pTarget [in] A pointer to the target function.
-    //                If this parameter is MH_ALL_HOOKS, all created hooks are
+    //                If this parameter is MH_ALL_HOOKS, all created hook are
     //                queued to be enabled.
     MH_STATUS WINAPI MH_QueueEnableHook(LPVOID pTarget);
 
     // Queues to disable an already created hook.
     // Parameters:
     //   pTarget [in] A pointer to the target function.
-    //                If this parameter is MH_ALL_HOOKS, all created hooks are
+    //                If this parameter is MH_ALL_HOOKS, all created hook are
     //                queued to be disabled.
     MH_STATUS WINAPI MH_QueueDisableHook(LPVOID pTarget);
 

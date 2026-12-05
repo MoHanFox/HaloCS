@@ -35,7 +35,7 @@
 //
 //  Library
 //    Sean Barrett
-//  Minor features
+//  Minor feature
 //    Martins Mozeiko
 //    github:IntellectualKitty
 //

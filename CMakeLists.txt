@@ -19,8 +19,23 @@ set(MINHOOK_DIR     "${CMAKE_CURRENT_SOURCE_DIR}/src/supports/minHook_debug_x64"
 add_library(HaloForCS2 SHARED
         src/dll_main.cpp
         src/dll_main.h
+
+        # Halo 自家模块
+        src/halo/haloCS.cpp
+        src/halo/haloCS.h
         src/halo/api/api.cpp
         src/halo/api/api.h
+        src/halo/api/interface/Input.h
+        src/halo/feature/IModule.h
+        src/halo/feature/ModuleManager.cpp
+        src/halo/feature/ModuleManager.h
+        src/halo/feature/modules/movement/Bhop.cpp
+        src/halo/hook/IHook.h
+        src/halo/hook/HookManager.cpp
+        src/halo/hook/HookManager.h
+        src/halo/hook/hooks/render/PresentHook.cpp
+        src/halo/hook/hooks/render/PresentHook.h
+        src/halo/menu/Menu.cpp
 
         # ImGui 核心
         ${IMGUI_DIR}/imgui.cpp
@@ -31,7 +46,6 @@ add_library(HaloForCS2 SHARED
         # ImGui 后端（Win32 窗口 + D3D11 渲染）
         ${IMGUI_IMPL_DIR}/imgui_impl_win32.cpp
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
-        src/halo/menu/menuBase.cpp
 )
 
 target_include_directories(HaloForCS2 PRIVATE

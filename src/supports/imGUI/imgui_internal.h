@@ -1,7 +1,7 @@
 // dear imgui, v1.93.1
 // (internal structures/api)
 
-// You may use this file to debug, understand or extend Dear ImGui features but we don't provide any guarantee of forward compatibility.
+// You may use this file to debug, understand or extend Dear ImGui feature but we don't provide any guarantee of forward compatibility.
 
 /*
 
@@ -31,7 +31,7 @@ Index of this file:
 // [SECTION] Localization support
 // [SECTION] Error handling, State recovery support
 // [SECTION] Metrics, Debug tools
-// [SECTION] Generic context hooks
+// [SECTION] Generic context hook
 // [SECTION] ImGuiContext (main imgui context)
 // [SECTION] ImGuiWindowTempData, ImGuiWindow
 // [SECTION] Tab bar, Tab item support
@@ -39,7 +39,7 @@ Index of this file:
 // [SECTION] ImGui internal API
 // [SECTION] ImFontLoader
 // [SECTION] ImFontAtlas internal API
-// [SECTION] Test Engine specific hooks (imgui_test_engine)
+// [SECTION] Test Engine specific hook (imgui_test_engine)
 
 */
 
@@ -1698,7 +1698,7 @@ struct ImGuiKeyRoutingTable
     void Clear()                    { for (int n = 0; n < IM_COUNTOF(Index); n++) Index[n] = -1; Entries.clear(); EntriesNext.clear(); }
 };
 
-// This extends ImGuiKeyData but only for named keys (legacy keys don't support the new features)
+// This extends ImGuiKeyData but only for named keys (legacy keys don't support the new feature)
 // Stored in main context (1 per named key). In the future it might be merged into ImGuiKeyData.
 struct ImGuiKeyOwnerData
 {
@@ -2150,7 +2150,7 @@ struct ImGuiSettingsHandler
 // [SECTION] Localization support
 //-----------------------------------------------------------------------------
 
-// This is experimental and not officially supported, it'll probably fall short of features, if/when it does we may backtrack.
+// This is experimental and not officially supported, it'll probably fall short of feature, if/when it does we may backtrack.
 enum ImGuiLocKey : int
 {
     ImGuiLocKey_VersionStr,
@@ -2296,7 +2296,7 @@ struct ImGuiIDStackTool
 };
 
 //-----------------------------------------------------------------------------
-// [SECTION] Generic context hooks
+// [SECTION] Generic context hook
 //-----------------------------------------------------------------------------
 
 typedef void (*ImGuiContextHookCallback)(ImGuiContext* ctx, ImGuiContextHook* hook);
@@ -2324,7 +2324,7 @@ struct ImGuiContext
     bool                    Initialized;
     bool                    WithinFrameScope;                   // Set by NewFrame(), cleared by EndFrame()
     bool                    WithinFrameScopeWithImplicitWindow; // Set by NewFrame(), cleared by EndFrame() when the implicit debug window has been pushed
-    bool                    TestEngineHookItems;                // Will call test engine hooks: ImGuiTestEngineHook_ItemAdd(), ImGuiTestEngineHook_ItemInfo(), ImGuiTestEngineHook_Log()
+    bool                    TestEngineHookItems;                // Will call test engine hook: ImGuiTestEngineHook_ItemAdd(), ImGuiTestEngineHook_ItemInfo(), ImGuiTestEngineHook_Log()
     int                     FrameCount;
     int                     FrameCountEnded;
     int                     FrameCountRendered;
@@ -2377,7 +2377,7 @@ struct ImGuiContext
     // Item/widgets state and tracking information
     const char*             MixedValueLabel;                    // Value replacement when displaying a mixed value. Default to "-" (Unreal uses "Multiple values", Unity uses "---"). May be interpreted as a format: must not contain single %. Set to NULL to display original value.
     ImGuiID                 DebugDrawIdConflictsId;             // Set when we detect multiple items with the same identifier
-    ImGuiID                 DebugHookIdInfoId;                  // Will call core hooks: DebugHookIdInfo() from GetID functions, used by ID Stack Tool [next HoveredId/ActiveId to not pull in an extra cache-line]
+    ImGuiID                 DebugHookIdInfoId;                  // Will call core hook: DebugHookIdInfo() from GetID functions, used by ID Stack Tool [next HoveredId/ActiveId to not pull in an extra cache-line]
     ImGuiID                 HoveredId;                          // Hovered widget, filled during the frame
     ImGuiID                 HoveredIdPreviousFrame;
     int                     HoveredIdPreviousFrameItemCount;    // Count numbers of items using the same ID as last frame's hovered id
@@ -3488,7 +3488,7 @@ namespace ImGui
     IMGUI_API void          Initialize();
     IMGUI_API void          Shutdown();    // Since 1.60 this is a _private_ function. You can call DestroyContext() to destroy the context created by CreateContext().
 
-    // Context name & generic context hooks
+    // Context name & generic context hook
     IMGUI_API void          SetContextName(ImGuiContext* ctx, const char* name);
     IMGUI_API ImGuiID       AddContextHook(ImGuiContext* ctx, const ImGuiContextHook* hook);
     IMGUI_API void          RemoveContextHook(ImGuiContext* ctx, ImGuiID hook_to_remove);
@@ -4089,7 +4089,7 @@ struct ImFontAtlasBuilder
     ImVec2i                     MaxRectSize;            // Largest rectangle to pack (de-facto used as a "minimum texture size")
     ImVec2i                     MaxRectBounds;          // Bottom-right most used pixels
     bool                        LockDisableResize;      // Disable resizing texture
-    bool                        PreloadedAllGlyphsRanges;   // Set when missing ImGuiBackendFlags_RendererHasTextures features forces atlas to preload everything.
+    bool                        PreloadedAllGlyphsRanges;   // Set when missing ImGuiBackendFlags_RendererHasTextures feature forces atlas to preload everything.
     ImS8                        LoadedFontDefaultAsVector;  // -1, or record with 0/1 whereas AddFontDefault() picked bitmap or vector font.
 
     // Cache of all ImFontBaked
@@ -4184,7 +4184,7 @@ IMGUI_API void              ImFontAtlasDebugLogTextureRequests(ImFontAtlas* atla
 IMGUI_API bool      ImFontAtlasGetMouseCursorTexData(ImFontAtlas* atlas, ImGuiMouseCursor cursor_type, ImVec2* out_offset, ImVec2* out_size, ImVec2 out_uv_border[2], ImVec2 out_uv_fill[2]);
 
 //-----------------------------------------------------------------------------
-// [SECTION] Test Engine specific hooks (imgui_test_engine)
+// [SECTION] Test Engine specific hook (imgui_test_engine)
 //-----------------------------------------------------------------------------
 
 #ifdef IMGUI_ENABLE_TEST_ENGINE

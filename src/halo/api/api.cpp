@@ -5,11 +5,12 @@
 #include "../../supports/cs2/offsets.hpp"
 #include "../../supports/cs2/client_dll.hpp"
 
+static uintptr_t client = 0;
 static uintptr_t* g_localPlayerPawn = nullptr;
 
 // 注入后只初始化一次
 bool InitApi() {
-    auto client = reinterpret_cast<uintptr_t>(GetModuleHandleW(L"client.dll"));
+    client = reinterpret_cast<uintptr_t>(GetModuleHandleW(L"client.dll"));
     if (!client) { return false; }
 
     g_localPlayerPawn = reinterpret_cast<uintptr_t*>(client + cs2_dumper::offsets::client_dll::dwLocalPlayerPawn);

@@ -2,7 +2,7 @@
 // This is a slightly modified version of stb_textedit.h 1.15.
 // Those changes would need to be pushed into nothings/stb:
 // - Fix in stb_textedit_discard_redo (see https://github.com/nothings/stb/issues/321)
-// - Added line movement hooks and cursor-side tracking for word-wrapping.
+// - Added line movement hook and cursor-side tracking for word-wrapping.
 // - Added name to struct or it may be forward declared in our code.
 // - Added UTF-8 support (see https://github.com/nothings/stb/issues/188 + https://github.com/ocornut/imgui/pull/7925)
 // - Changed STB_TEXTEDIT_INSERTCHARS() to return inserted count (instead of 0/1 bool), allowing partial insertion.
