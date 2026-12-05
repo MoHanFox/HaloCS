@@ -5,6 +5,7 @@
 #include "ModuleManager.h"
 
 #include "src/halo/menu/Menu.cpp"
+#include "src/halo/feature/modules/combot/AimBotTest.cpp"
 #include "src/halo/feature/modules/movement/Bhop.cpp"
 #include "src/halo/feature/modules/render/Fov.cpp"
 
@@ -12,6 +13,7 @@ void ModuleManager::Initialization() {
     Add<Menu>()->SetEnabled(true);;
     Add<Bhop>()->SetEnabled(false);;
     Add<Fov>()->SetEnabled(false);;
+    Add<AimBotTest>()->SetEnabled(false);
 }
 
 void ModuleManager::OnUpdate() {
@@ -20,19 +22,19 @@ void ModuleManager::OnUpdate() {
     }
 }
 
-void ModuleManager::OnTick(void* input, ICUserCmd* cmd) {
+void ModuleManager::OnTick(void* input, ICUserCmd* cmd, EventType event) {
     if (!cmd) { return; }
 
     for (auto* module : modules) {
-        if (module->IsEnabled()) { module->OnTick(input, cmd); }
+        if (module->IsEnabled()) { module->OnTick(input, cmd, event); }
     }
 }
 
-void ModuleManager::OnUpdatePCmd(ICUserCmd* cmd) {
+void ModuleManager::OnSerialize(ICUserCmd* cmd) {
     if (!cmd) { return; }
 
     for (auto* module : modules) {
-        if (module->IsEnabled()) { module->OnUpdatePCmd(cmd); }
+        if (module->IsEnabled()) { module->OnSerialize(cmd); }
     }
 }
 

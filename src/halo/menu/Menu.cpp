@@ -47,6 +47,12 @@ public:
             bhopModule->SetEnabled(bhopState);
         }
         ImGui::Separator();
+        auto* aimModule = HaloCS::Modules().GetModuleByName("AimBotTest");
+        bool aimState = aimModule ? aimModule->IsEnabled() : false;
+        if (ImGui::Checkbox("AimBotTest", &aimState) && aimModule) {
+            aimModule->SetEnabled(aimState);
+        }
+        ImGui::Separator();
 
         if (ImGui::Button("Unload DLL")) { HaloCS::RequestUnload(); }
 

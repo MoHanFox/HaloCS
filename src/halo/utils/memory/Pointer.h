@@ -23,4 +23,23 @@ inline bool IsUsablePointer(const void* p) {
     return true;
 }
 
+// 整段 [p, p+size) 都可读吗？只看首尾两页，够用了
+inline bool IsReadableRange(const void* p, size_t size) {
+    if (!p || size == 0) { return false; }
+
+    const auto start = reinterpret_cast<uintptr_t>(p);
+    const auto end = start + size - 1;
+    if (end < start) { return false; }
+
+    const auto readable = [](uintptr_t addr) {
+        MEMORY_BASIC_INFORMATION info{};
+        if (VirtualQuery(reinterpret_cast<const void*>(addr), &info, sizeof(info)) == 0) { return false; }
+        if (info.State != MEM_COMMIT) { return false; }
+        if (info.Protect & (PAGE_NOACCESS | PAGE_GUARD)) { return false; }
+        return true;
+    };
+
+    return readable(start) && readable(end);
+}
+
 #endif //HALOFORCS2_POINTER_H

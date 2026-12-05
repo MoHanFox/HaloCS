@@ -58,13 +58,14 @@ static ICUserCmd* CurrentUserCmd() {
 }
 
 static void __fastcall Hooked_CreateMove(void* input, int slot, char active) {
-    // 先把命令建好，再改，最后交给引擎继续处理
+    // tick 开始
+    ICUserCmd* cmd = CurrentUserCmd();
+    HaloCS::Modules().OnTick(input, cmd, EventType::PRE);
+
     original_CreateMove(input, slot, active);
 
-    ICUserCmd* cmd = CurrentUserCmd();
-    if (cmd) {
-        HaloCS::Modules().OnTick(input, cmd);       // 手动整合当前tick的CUserCMD
-    }
+    // tick 结束
+    HaloCS::Modules().OnTick(input, cmd, EventType::POST);
 }
 
 // 优先用 SDK 写死的 RVA，顺手校验开头字节；对不上说明游戏更新了，再退回特征码扫描

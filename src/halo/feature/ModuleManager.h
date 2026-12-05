@@ -38,11 +38,11 @@ class ModuleManager {
     // 每帧分发
     void OnUpdate();
 
-    // CreateMove 里分发，只给开着的模块
-    void OnTick(void* input, ICUserCmd* cmd);
+    // CreateMove 里分发，只给开着的模块。PRE / POST 各分发一次
+    void OnTick(void* input, ICUserCmd* cmd, EventType event);
 
-    // 引擎取出一条命令时分发（GetCUserCmdBySequenceNumber 里调用）
-    void OnUpdatePCmd(ICUserCmd* cmd);
+    // 命令序列化之前分发（发包前最后一次改命令的机会）
+    void OnSerialize(ICUserCmd* cmd);
 
     // 在 ImGui 帧内分发，只给开着的模块
     void OnRender();

@@ -153,6 +153,32 @@ struct ICUserCmd {
     cmd::QAngle* viewAngles() const { return base() ? base()->viewangles : nullptr; }
     cmd::ButtonStatePB* sendButtons() const { return base() ? base()->buttons : nullptr; }
     std::uint64_t heldButtons() const { return buttonState.held; }
+
+    // 这一 tick 的输入历史里有几条记录
+    int historyCount() const {
+        const int count = csgoUserCmd.history_size;
+        if (count <= 0 || count > 128 || !csgoUserCmd.history_entries) { return 0; }
+        return count;
+    }
+
+    // 第 index 条历史记录里的 view_angles（CCSGOInputHistoryEntryPB + 0x18）
+    // 服务端用它做延迟补偿和命中判定，静默瞄准必须连这里一起改。
+    cmd::QAngle* historyAngles(int index) const {
+        if (index < 0 || index >= historyCount()) { return nullptr; }
+        auto** entries = static_cast<void**>(csgoUserCmd.history_entries);
+        auto* entry = static_cast<unsigned char*>(entries[index]);
+        if (!entry) { return nullptr; }
+        return *reinterpret_cast<cmd::QAngle**>(entry + 0x18);
+    }
+
+    // 遍历所有历史视角，fn 接收 cmd::QAngle*
+    template <class Fn>
+    void ForEachHistoryAngles(Fn&& fn) const {
+        const int count = historyCount();
+        for (int i = 0; i < count; ++i) {
+            if (auto* angles = historyAngles(i)) { fn(angles); }
+        }
+    }
 };
 static_assert(offsetof(ICUserCmd, commandNumber) == 0x08, "ICUserCmd.commandNumber 偏移变了");
 static_assert(offsetof(ICUserCmd, csgoUserCmd) == 0x10, "ICUserCmd.csgoUserCmd 偏移变了");

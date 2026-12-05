@@ -9,6 +9,10 @@
 
 #include "src/halo/api/interface/Input.h"
 
+enum class EventType {
+    PRE,
+    POST,
+};
 
 class IModule {
     public:
@@ -21,11 +25,12 @@ class IModule {
         // 分发器
         virtual void OnEnable() {}
         virtual void OnDisable() {}
-        // input = CCSGOInput*，cmd = 当前 tick 的命令
-        virtual void OnTick(void* input, ICUserCmd* cmd) {}
-        // 引擎每次从命令环里取出一条命令时调用（可能比 tick 更频繁，
-        // 同一条命令会被取好几次，所以这里必须写成幂等的）
-        virtual void OnUpdatePCmd(ICUserCmd* cmd) {}
+        // input = CCSGOInput*，cmd = 命令对象
+        // PRE 里 cmd 可能还没生成（甚至为空），POST 里一定建好了
+        virtual void OnTick(void* input, ICUserCmd* cmd, EventType event) {}
+        // 命令即将被序列化发给服务端时调用（本地预测已结束）。
+        // 在这里改视角只影响发出去的字节，镜头和移动不受影响。
+        virtual void OnSerialize(ICUserCmd* cmd) {}
         virtual void OnUpdate() {}
         // 在 ImGui 的 NewFrame 和 Render 之间调用
         virtual void OnRender() {}

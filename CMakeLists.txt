@@ -55,8 +55,9 @@ add_library(HaloForCS2 SHARED
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
         src/halo/hook/hooks/player/CreateMoveHook.cpp
         src/halo/hook/hooks/player/CreateMoveHook.h
-        src/halo/hook/hooks/player/UserCmdHook.cpp
-        src/halo/hook/hooks/player/UserCmdHook.h
+        src/halo/hook/hooks/player/SerializeHook.cpp
+        src/halo/hook/hooks/player/SerializeHook.h
+        src/halo/feature/modules/combot/AimBotTest.cpp
 )
 
 target_include_directories(HaloForCS2 PRIVATE
