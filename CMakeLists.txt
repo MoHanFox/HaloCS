@@ -35,7 +35,13 @@ add_library(HaloForCS2 SHARED
         src/halo/hook/HookManager.h
         src/halo/hook/hooks/render/PresentHook.cpp
         src/halo/hook/hooks/render/PresentHook.h
+        src/halo/hook/hooks/input/RawInputHook.cpp
+        src/halo/hook/hooks/input/RawInputHook.h
         src/halo/menu/Menu.cpp
+        src/halo/menu/InputCancel/cursor.cpp
+        src/halo/menu/InputCancel/cursor.h
+        src/halo/menu/InputCancel/keybind.cpp
+        src/halo/menu/InputCancel/keybind.h
 
         # ImGui 核心
         ${IMGUI_DIR}/imgui.cpp
@@ -46,6 +52,8 @@ add_library(HaloForCS2 SHARED
         # ImGui 后端（Win32 窗口 + D3D11 渲染）
         ${IMGUI_IMPL_DIR}/imgui_impl_win32.cpp
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
+        src/halo/hook/hooks/player/CreateMoveHook.cpp
+        src/halo/hook/hooks/player/CreateMoveHook.h
 )
 
 target_include_directories(HaloForCS2 PRIVATE
