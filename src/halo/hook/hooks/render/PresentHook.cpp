@@ -10,12 +10,10 @@
 #include <imgui.h>
 #include <imgui_impl_win32.h>
 #include <imgui_impl_dx11.h>
-#include <cstdio>
-#include <cstdarg>
 
 #include "src/halo/HaloCS.h"
-#include "../../../menu/InputCancel/cursor.h"
-#include "src/halo/menu/keybind.h"
+#include "src/halo/menu/InputCancel/cursor.h"
+#include "src/halo/menu/InputCancel/keybind.h"
 
 using Present = HRESULT (__stdcall*)(IDXGISwapChain* _this, UINT, UINT);
 
@@ -33,27 +31,6 @@ extern LRESULT ImGui_ImplWin32_WndProcHandler(HWND, UINT, WPARAM, LPARAM);
 
 static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
-// --- 临时诊断：定位"消息进不进得来"，定位完就删 ---
-static int g_diagInput = 0;
-static int g_diagMove = 0;
-static int g_diagOurProc = 0;
-
-static void DiagLog(const char* fmt, ...) {
-    char path[MAX_PATH] = {};
-    DWORD len = GetTempPathA(MAX_PATH, path);
-    if (len == 0 || len >= MAX_PATH) { return; }
-    std::snprintf(path + len, MAX_PATH - len, "HaloCursor.log");
-
-    std::FILE* file = std::fopen(path, "a");
-    if (!file) { return; }
-    std::va_list args;
-    va_start(args, fmt);
-    std::vfprintf(file, fmt, args);
-    va_end(args);
-    std::fputc('\n', file);
-    std::fclose(file);
-}
-
 // 游戏自己可能会把窗口过程装回去（SDL 重建窗口之类），发现不是我们的就重新挂
 static void EnsureWndProc() {
     HWND fg = GetForegroundWindow();
@@ -65,9 +42,7 @@ static void EnsureWndProc() {
         g_originWndProc = (WNDPROC)SetWindowLongPtr(fg, GWLP_WNDPROC, (LONG_PTR)WndProc);
         g_hwnd = fg;
         CursorSetWindow(fg);
-        DiagLog("resubclass fg=%p", static_cast<void*>(fg));
     }
-    g_diagOurProc = (GetWindowLongPtr(fg, GWLP_WNDPROC) == reinterpret_cast<LONG_PTR>(WndProc));
 }
 
 static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam) {
@@ -78,15 +53,17 @@ static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 
     // 原始鼠标位移：菜单开着时只给我们用，不传给游戏，镜头就不会跟着转
     if (uMsg == WM_INPUT) {
-        ++g_diagInput;
         CursorOnRawInput(lParam);
         if (CursorIsMenuOpen()) { return 0; }
+
+        // 功能模块占用的按键：这条键盘原始输入不给游戏
+        if (CursorShouldSwallowRawInput(lParam)) { return 0; }
+
         return CallWindowProc(g_originWndProc, hwnd, uMsg, wParam, lParam);
     }
 
     // 系统光标被游戏每帧拉回中心，别让它覆盖虚拟光标的位置
     if (uMsg == WM_MOUSEMOVE) {
-        ++g_diagMove;
         CursorOnMouseMove(lParam);      // 收不到 WM_INPUT 的游戏靠这个兜底
         if (CursorIsMenuOpen()) { return 0; }
         return CallWindowProc(g_originWndProc, hwnd, uMsg, wParam, lParam);
@@ -107,6 +84,12 @@ static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 
     // 菜单开着时，鼠标和键盘都不外溢到游戏（不然会开枪、会走动）
     if (CursorShouldBlockMessage(uMsg)) { return true; }
+
+    // 单个按键被功能模块占用时，这条消息也不给游戏
+    if ((uMsg == WM_KEYDOWN || uMsg == WM_KEYUP || uMsg == WM_SYSKEYDOWN || uMsg == WM_SYSKEYUP)
+        && CursorIsKeyBlocked(static_cast<int>(wParam))) {
+        return true;
+    }
 
     return CallWindowProc(g_originWndProc, hwnd, uMsg, wParam, lParam);
 }
@@ -186,34 +169,6 @@ static HRESULT __stdcall HookedPresent(IDXGISwapChain* _this, UINT a, UINT b) {
 
     // 窗口过程被游戏装回去了就重新挂，不然输入全进游戏，我们的菜单收不到鼠标
     EnsureWndProc();
-
-    static int diagFrames = 0;
-    if (++diagFrames >= 120) {
-        diagFrames = 0;
-
-        float vx = 0.0f;
-        float vy = 0.0f;
-        CursorGetPos(&vx, &vy);
-
-        CURSORINFO ci{};
-        ci.cbSize = sizeof(ci);
-        GetCursorInfo(&ci);
-
-        POINT p{};
-        GetCursorPos(&p);
-
-        int rawBuffer = 0;
-        int rawData = 0;
-        CursorTakeRawCounters(&rawBuffer, &rawData);
-
-        DiagLog("tick menu=%d ours=%d in=%d move=%d show=%d pos=%ld,%ld virt=%.0f,%.0f raw=%d buf=%d data=%d",
-                CursorIsMenuOpen() ? 1 : 0, g_diagOurProc, g_diagInput, g_diagMove,
-                (ci.flags & CURSOR_SHOWING) ? 1 : 0, static_cast<long>(p.x), static_cast<long>(p.y),
-                vx, vy, CursorRawSeen() ? 1 : 0, rawBuffer, rawData);
-
-        g_diagInput = 0;
-        g_diagMove = 0;
-    }
 
     if (g_view) {
         ImGui_ImplDX11_NewFrame();

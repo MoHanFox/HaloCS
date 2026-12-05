@@ -43,6 +43,8 @@ class HookManager {
         HookManager() = default;
 
         std::vector<IHook*> hooks;
+        // 和 hooks 一一对应：这一项是否真的装上去了
+        std::vector<bool> installedHooks;
         bool initialized = false;
 };
 

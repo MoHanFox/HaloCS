@@ -39,7 +39,7 @@ class ModuleManager {
     void OnUpdate();
 
     // CreateMove 里分发，只给开着的模块
-    void OnMove(IUserCmd* cmd);
+    void OnMove(void* input, int slot, ICUserCmd* cmd);
 
     // 在 ImGui 帧内分发，只给开着的模块
     void OnRender();

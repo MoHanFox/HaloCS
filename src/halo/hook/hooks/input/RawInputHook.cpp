@@ -17,13 +17,13 @@ static GetRawInputDataFn g_originGetRawInputData = nullptr;
 
 // 处理一条鼠标输入：位移和按键都喂给光标，菜单开着时再从游戏那份数据里清掉。
 // 光清位移只能冻结视角，按键还在游戏手里，左键照样开火。
-static void ProcessMouse(RAWINPUT* raw, bool fromBuffer) {
+static void ProcessMouse(RAWINPUT* raw) {
     if (!raw || raw->header.dwType != RIM_TYPEMOUSE) { return; }
 
     const RAWMOUSE mouse = raw->data.mouse;     // 先拷一份，后面要清零
 
     if (!(mouse.usFlags & MOUSE_MOVE_ABSOLUTE)) {
-        CursorOnRawDelta(mouse.lLastX, mouse.lLastY, fromBuffer);
+        CursorOnRawDelta(mouse.lLastX, mouse.lLastY);
     }
 
     if (mouse.usButtonFlags & RI_MOUSE_WHEEL) {
@@ -53,7 +53,7 @@ static UINT WINAPI HookedGetRawInputBuffer(PRAWINPUT pData, PUINT pcbSize, UINT 
         auto* raw = reinterpret_cast<RAWINPUT*>(cur);
         if (raw->header.dwSize == 0 || cur + raw->header.dwSize > end) { break; }
 
-        ProcessMouse(raw, true);
+        ProcessMouse(raw);
 
         cur += raw->header.dwSize;
     }
@@ -66,7 +66,7 @@ static UINT WINAPI HookedGetRawInputData(HRAWINPUT hRawInput, UINT uiCommand, LP
 
     if (result == static_cast<UINT>(-1) || !pData || uiCommand != RID_INPUT) { return result; }
 
-    ProcessMouse(reinterpret_cast<RAWINPUT*>(pData), false);
+    ProcessMouse(reinterpret_cast<RAWINPUT*>(pData));
 
     return result;
 }

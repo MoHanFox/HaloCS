@@ -29,8 +29,9 @@ add_library(HaloForCS2 SHARED
         src/halo/feature/IModule.h
         src/halo/feature/ModuleManager.cpp
         src/halo/feature/ModuleManager.h
-        src/halo/feature/modules/movement/Bhop.cpp
         src/halo/hook/IHook.h
+        src/halo/utils/memory/PatternScan.cpp
+        src/halo/utils/memory/PatternScan.h
         src/halo/hook/HookManager.cpp
         src/halo/hook/HookManager.h
         src/halo/hook/hooks/render/PresentHook.cpp

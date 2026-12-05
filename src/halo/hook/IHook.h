@@ -13,6 +13,9 @@ class IHook {
     // 返回 false 表示这个钩子没装上，HookManager 会回滚已经装好的
     virtual bool OnInitialization() { return true; }
     virtual void OnUninstall() {}
+
+    // 可选钩子：装不上不算失败（比如靠特征码找地址、会随游戏更新失效的那种）
+    virtual bool IsOptional() const { return false; }
 };
 
 

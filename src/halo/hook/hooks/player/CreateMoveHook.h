@@ -16,6 +16,9 @@ class CreateMoveHook : public IHook{
 public:
     bool OnInitialization() override;
     void OnUninstall() override;
+
+    // 特征码会随游戏更新失效，装不上不该连累其它钩子
+    bool IsOptional() const override { return true; }
 };
 
 

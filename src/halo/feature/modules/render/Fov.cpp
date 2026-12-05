@@ -17,5 +17,5 @@ public:
         SetFov(g_fov);
 
         ImGui::End();
-    };
+    }
 };
