@@ -140,3 +140,14 @@ bool IsEntityAlive(client::C_BaseEntity* entity) {
     if (entity->m_iHealth() <= 0) { return false; }
     return entity->m_lifeState() == 0;
 }
+
+bool GetLocalViewAngles(float& pitch, float& yaw) {
+    if (!csClient) { return false; }
+
+    auto* view = reinterpret_cast<float*>(csClient + CCSGOInput::kInstance_rva + CCSGOInput::m_angViewAngles);
+    if (!IsUsablePointer(view)) { return false; }
+
+    pitch = view[0];
+    yaw = view[1];
+    return true;
+}

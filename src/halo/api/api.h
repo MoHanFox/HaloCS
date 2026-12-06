@@ -41,5 +41,11 @@ bool GetEntityOrigin(client::C_BaseEntity* entity, Vec3& out);
 // 队伍编号（2 = T，3 = CT）
 int GetEntityTeam(client::C_BaseEntity* entity);
 
-// 活着（血量 > 0 且 lifeState 为 0）
+// 活着的实体（血量 > 0 且 lifeState 为 0）
 bool IsEntityAlive(client::C_BaseEntity* entity);
+
+// --- 渲染 ---
+
+// 当前本地视角角度（CCSGOInput::m_angViewAngles）。
+// 注意这是引擎里的视角，不是 cmd 里的那份
+bool GetLocalViewAngles(float& pitch, float& yaw);

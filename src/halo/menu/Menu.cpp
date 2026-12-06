@@ -53,6 +53,12 @@ public:
             antiAimModule->SetEnabled(antiAimState);
         }
         ImGui::Separator();
+        auto* aaVisualModule = HaloCS::Modules().GetModuleByName("AAVisual");
+        bool aaVisualState = aaVisualModule ? aaVisualModule->IsEnabled() : false;
+        if (ImGui::Checkbox("AA Visual", &aaVisualState) && aaVisualModule) {
+            aaVisualModule->SetEnabled(aaVisualState);
+        }
+        ImGui::Separator();
         auto* aimModule = HaloCS::Modules().GetModuleByName("AimBotTest");
         bool aimState = aimModule ? aimModule->IsEnabled() : false;
         if (ImGui::Checkbox("AimBotTest", &aimState) && aimModule) {

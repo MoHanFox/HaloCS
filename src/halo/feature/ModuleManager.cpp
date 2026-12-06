@@ -9,6 +9,7 @@
 #include "src/halo/feature/modules/combot/AimBot.cpp"
 #include "src/halo/feature/modules/movement/Bhop.cpp"
 #include "src/halo/feature/modules/render/Fov.cpp"
+#include "src/halo/feature/modules/render/AAVisual.cpp"
 
 void ModuleManager::Initialization() {
     Add<Menu>()->SetEnabled(true);;
@@ -17,6 +18,8 @@ void ModuleManager::Initialization() {
     // 顺序有意义：AntiAim 在 AimBot 之前，先写反瞄准角度，自瞄需要时再覆盖
     Add<AntiAim>()->SetEnabled(false);
     Add<AimBotTest>()->SetEnabled(false);
+    // 反瞄准的本地指示器，默认打开：AA 没开时它什么也不画
+    Add<AAVisual>()->SetEnabled(true);
 }
 
 void ModuleManager::OnUpdate() {

@@ -8,6 +8,7 @@
 #include "src/halo/api/api.h"
 #include "src/halo/hook/hooks/input/RawInputHook.h"
 #include "src/halo/hook/hooks/render/PresentHook.h"
+#include "src/halo/hook/hooks/render/ViewHook.h"
 
 HMODULE HaloCS::module_ = nullptr;
 bool HaloCS::initialized_ = false;
@@ -34,6 +35,7 @@ bool HaloCS::Initialize(HMODULE module) {
     Hooks().Add<PresentHook>();
     Hooks().Add<RawInputHook>();      // 必须在 PresentHook 之后：MH_Initialize 在它那里做
     Hooks().Add<CreateMoveHook>();
+    Hooks().Add<ViewHook>();          // 可选：特征码失效就只是没有第三人称
     //Hooks().Add<UserCmdHook>();
     if (!Hooks().InitializeAll()) {
         Shutdown();
