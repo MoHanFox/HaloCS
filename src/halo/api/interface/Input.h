@@ -186,4 +186,36 @@ static_assert(offsetof(ICUserCmd, buttonState) == 0x58, "ICUserCmd.buttonState �
 static_assert(offsetof(ICUserCmd, subtickState) == 0x94, "ICUserCmd.subtickState 偏移变了");
 static_assert(sizeof(ICUserCmd) == 0x98, "ICUserCmd 大小变了");
 
+// CreateMove_State / WriteSubtickFromEntry（client.dll + 0xCF7CF0）的第一个参数，
+// 按 DWORD 下标排布。函数会把它拷进 CCSGOInputHistoryEntryPB，
+// 那份记录就是服务端做延迟补偿和命中判定的依据。
+struct InputState {
+    std::uint32_t renderTickCount;      // [0]  → history +0x60
+    std::uint32_t renderTickFraction;   // [1]  → history +0x64
+    std::uint32_t playerTickCount;      // [2]  → history +0x68
+    std::uint32_t playerTickFraction;   // [3]  → history +0x6C
+
+    float pitch;                        // [4]  → history.view_angles.x
+    float yaw;                          // [5]  → history.view_angles.y
+    float roll;                         // [6]  → history.view_angles.z
+
+    float shootPosX;                    // [7]  → history.shoot_position.x
+    float shootPosY;                    // [8]
+    float shootPosZ;                    // [9]
+
+    std::uint32_t targetEntityIndex;    // [10] → history +0x74（0xFFFFFFFF 表示没有）
+
+    float targetHeadPosCheck[3];        // [11..13] → history +0x48
+    float targetAbsPosCheck[3];         // [14..16] → history +0x50
+    float targetAbsAngCheck[3];         // [17..19] → history +0x58
+
+    std::uint32_t frameNumber;          // [20] → history +0x70
+};
+static_assert(sizeof(InputState) == 0x54, "InputState 大小变了");
+static_assert(offsetof(InputState, pitch) == 0x10, "InputState.pitch 不在 +0x10");
+static_assert(offsetof(InputState, shootPosX) == 0x1C, "InputState.shootPosX 偏移变了");
+static_assert(offsetof(InputState, targetEntityIndex) == 0x28, "InputState.targetEntityIndex 偏移变了");
+static_assert(offsetof(InputState, targetHeadPosCheck) == 0x2C, "InputState.targetHeadPosCheck 偏移变了");
+static_assert(offsetof(InputState, frameNumber) == 0x50, "InputState.frameNumber 偏移变了");
+
 #endif //HALOFORCS2_IUSERCMD_H

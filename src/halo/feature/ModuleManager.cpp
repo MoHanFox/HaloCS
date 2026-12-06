@@ -30,6 +30,14 @@ void ModuleManager::OnTick(void* input, ICUserCmd* cmd, EventType event) {
     }
 }
 
+void ModuleManager::OnWriteSubtickFromEntry(InputState* state) {
+    if (!state) { return; }
+
+    for (auto* module : modules) {
+        if (module->IsEnabled()) { module->OnWriteSubtickFromEntry(state); }
+    }
+}
+
 void ModuleManager::OnRender() {
     for (auto* module : modules) {
         if (module->IsEnabled()) { module->OnRender(); }

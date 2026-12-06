@@ -40,6 +40,19 @@ bool OriginOf(client::C_BaseEntity* ent, Vec3& out) {
     return true;
 }
 
+// 这一 tick 是不是在开火：看命令里的 IN_ATTACK
+bool IsFiring(ICUserCmd* cmd) {
+    if (!cmd) { return false; }
+
+    if (cmd->buttonState.held & cmd::IN_ATTACK) { return true; }
+
+    if (auto* buttons = cmd->sendButtons()) {
+        return (buttons->held & cmd::IN_ATTACK) != 0;
+    }
+
+    return false;
+}
+
 // 把 yaw 差折算到 [-180, 180]，否则从 179 到 -179 会转一大圈
 float YawDelta(float from, float to) {
     float delta = to - from;
@@ -68,31 +81,67 @@ public:
     AimBotTest() : IModule("AimBotTest") {}
 
     void OnTick(void* input, ICUserCmd* cmd, EventType event) override {
-        if (event != EventType::POST || !cmd) { return; }
+        if (event != EventType::POST) { return; }
 
-        auto* angles = cmd->viewAngles();
+        wantAim = false;
+
+        auto* angles = cmd ? cmd->viewAngles() : nullptr;
         if (!angles) { return; }
 
         curPitch = angles->x;
         curYaw = angles->y;
 
-        hasTarget = false;
         if (!enabled) { return; }
-        if (!(GetAsyncKeyState(aimKey) & 0x8000)) { return; }
+
+        // 只在开火那一 tick 转向
+        if (fireOnly && !IsFiring(cmd)) { return; }
+
+        // 需要按键触发时，按住瞄准键才生效；关掉就是常开
+        if (requireKey && !(GetAsyncKeyState(aimKey) & 0x8000)) { return; }
 
         if (!FindTarget()) { return; }
 
-        // 朝目标转一部分，smooth 越小越慢
-        angles->x = curPitch + (targetPitch - curPitch) * smooth;
-        angles->y = curYaw + YawDelta(curYaw, targetYaw) * smooth;
+        const float pitch = curPitch + (targetPitch - curPitch) * smooth;
+        const float yaw = curYaw + YawDelta(curYaw, targetYaw) * smooth;
+
+        // 非静默：直接改命令，镜头会跟着转
+        if (!silent) {
+            angles->x = pitch;
+            angles->y = yaw;
+            return;
+        }
+
+        // 静默：等引擎写输入历史时再塞，镜头不动
+        aimPitch = pitch;
+        aimYaw = yaw;
+        wantAim = true;
+    }
+
+    // 引擎把输入状态写进历史记录时调用（服务端判定命中的依据）。
+    // 改这里的角度只影响那一条记录，本地视角和预测都不动。
+    void OnWriteSubtickFromEntry(InputState* state) override {
+        if (!wantAim || !state) { return; }
+
+        state->pitch = aimPitch;
+        state->yaw = aimYaw;
     }
 
     void OnRender() override {
         ImGui::Begin("AimBotTest Setting");
 
         ImGui::Checkbox("Enable", &enabled);
-        ImGui::SliderFloat("FOV", &fovLimit, 1.0f, 90.0f, "%.0f deg");
+        ImGui::SameLine();
+        ImGui::Checkbox("Silent", &silent);
+
+        ImGui::Checkbox("Key trigger", &requireKey);
+        ImGui::SameLine();
+        ImGui::Checkbox("Fire only", &fireOnly);
+
+        ImGui::SliderFloat("FOV", &fovLimit, 1.0f, 360.0f, "%.0f deg");
         ImGui::SliderFloat("Smooth", &smooth, 0.05f, 1.0f, "%.2f");
+
+        // 不需要按键时，瞄准键没有意义，置灰
+        ImGui::BeginDisabled(!requireKey);
 
         char name[16] = {};
         KeyBindName(aimKey, name, sizeof(name));
@@ -103,13 +152,7 @@ public:
         const int captured = KeyBindTake(this);
         if (captured != 0) { aimKey = captured; }
 
-        ImGui::Separator();
-        ImGui::Text("View   : %.1f / %.1f", curPitch, curYaw);
-        ImGui::Text("Target : %s", hasTarget ? "yes" : "no");
-        if (hasTarget) {
-            ImGui::Text("Aim    : %.1f / %.1f", targetPitch, targetYaw);
-            ImGui::Text("Dist   : %.0f", targetDist);
-        }
+        ImGui::EndDisabled();
 
         ImGui::End();
     }
@@ -155,22 +198,19 @@ private:
                                           + (pitch - curPitch) * (pitch - curPitch));
             if (diff >= bestFov) { continue; }
 
-            const float dx = point.x - eye.x;
-            const float dy = point.y - eye.y;
-            const float dz = point.z - eye.z;
-
             bestFov = diff;
             targetPitch = pitch;
             targetYaw = yaw;
-            targetDist = std::sqrt(dx * dx + dy * dy + dz * dz);
             found = true;
         }
 
-        hasTarget = found;
         return found;
     }
 
     bool enabled = false;
+    bool silent = true;                 // 默认走静默
+    bool requireKey = true;             // 是否必须按住瞄准键
+    bool fireOnly = false;              // 是否只在开火时转向
     int aimKey = VK_XBUTTON2;
     float fovLimit = 12.0f;
     float smooth = 0.35f;
@@ -178,8 +218,10 @@ private:
     float curPitch = 0.0f;
     float curYaw = 0.0f;
 
-    bool hasTarget = false;
     float targetPitch = 0.0f;
     float targetYaw = 0.0f;
-    float targetDist = 0.0f;
+
+    bool wantAim = false;
+    float aimPitch = 0.0f;
+    float aimYaw = 0.0f;
 };
