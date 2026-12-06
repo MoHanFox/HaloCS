@@ -16,7 +16,7 @@ class Bhop : public IModule {
 public:
     Bhop() : IModule("Bhop") {}
 
-    void OnTick(void* input, ICUserCmd* cmd, EventType event) override {
+    void OnTick(ICCSGOInput* input, ICUserCmd* cmd, EventType event) override {
         // 连跳只改命令里的按键，必须在命令建好之后
         if (event != EventType::POST) { return; }
         if (!cmd) { return; }

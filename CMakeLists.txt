@@ -55,8 +55,6 @@ add_library(HaloForCS2 SHARED
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
         src/halo/hook/hooks/player/CreateMoveHook.cpp
         src/halo/hook/hooks/player/CreateMoveHook.h
-        src/halo/hook/hooks/player/WriteSubtickHook.cpp
-        src/halo/hook/hooks/player/WriteSubtickHook.h
         src/halo/feature/modules/combot/AimBotTest.cpp
 )
 

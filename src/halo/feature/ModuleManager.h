@@ -39,10 +39,7 @@ class ModuleManager {
     void OnUpdate();
 
     // CreateMove 里分发，只给开着的模块。PRE / POST 各分发一次
-    void OnTick(void* input, ICUserCmd* cmd, EventType event);
-
-    // 写输入历史记录时分发（静默瞄准用这个点）
-    void OnWriteSubtickFromEntry(InputState* state);
+    void OnTick(ICCSGOInput* input, ICUserCmd* cmd, EventType event);
 
     // 在 ImGui 帧内分发，只给开着的模块
     void OnRender();

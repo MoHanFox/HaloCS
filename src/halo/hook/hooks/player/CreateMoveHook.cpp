@@ -17,9 +17,8 @@
 // 真实原型（SDK patterns.json）：
 //   void __fastcall CreateMove(_QWORD* a1, int a2, char a3)
 //
-// 第三个参数是 bool，不是命令指针：x64 下 bool 只保证低 8 位有效，
-// 高 56 位是垃圾。所以命令得自己从引擎的命令环里取。
-using CreateMoveFn = void(__fastcall*)(void* input, int slot, char active);
+// 第三个参数是 bool，不是命令指针；命令从引擎的命令环里取。
+using CreateMoveFn = void(__fastcall*)(ICCSGOInput* input, int slot, char active);
 
 // CUserCmd 环（SDK cusercmd.h 的注释给的算法）
 //   ring = GetUserCmdManager(controller)
@@ -39,25 +38,37 @@ static GetUserCmdManagerFn g_getUserCmdManager = nullptr;
 static void* g_createMoveTarget = nullptr;
 
 // 从命令环里取当前这一 tick 的 CUserCmd
+// 命令环对同一个 controller 是固定的，GetUserCmdManager 又比较贵，
+// 所以缓存一次；controller 变了（换图/重生）再重新解析。
+static void* g_cmdRing = nullptr;
+static void* g_cmdRingOwner = nullptr;
+
 static ICUserCmd* CurrentUserCmd() {
     auto* base = reinterpret_cast<unsigned char*>(GetModuleHandleW(L"client.dll"));
     if (!base || !g_getUserCmdManager) { return nullptr; }
 
     auto* controller = *reinterpret_cast<void**>(base + offsets::client::LocalPlayerController);
-    if (!IsUsablePointer(controller)) { return nullptr; }
+    if (!controller) {
+        g_cmdRing = nullptr;
+        g_cmdRingOwner = nullptr;
+        return nullptr;
+    }
 
-    void* ring = g_getUserCmdManager(controller);
-    if (!IsUsablePointer(ring)) { return nullptr; }
+    if (controller != g_cmdRingOwner) {
+        g_cmdRing = g_getUserCmdManager(controller);
+        g_cmdRingOwner = controller;
+    }
 
-    auto* ringBytes = static_cast<unsigned char*>(ring);
+    if (!g_cmdRing) { return nullptr; }
+
+    auto* ringBytes = static_cast<unsigned char*>(g_cmdRing);
     const int sequence = *reinterpret_cast<int*>(ringBytes + kCmdRingSequence);
     if (sequence <= 0) { return nullptr; }
 
-    auto* cmd = reinterpret_cast<ICUserCmd*>(ringBytes + kCmdRingSlotSize * (sequence % kCmdRingSlots));
-    return IsUsablePointer(cmd) ? cmd : nullptr;
+    return reinterpret_cast<ICUserCmd*>(ringBytes + kCmdRingSlotSize * (sequence % kCmdRingSlots));
 }
 
-static void __fastcall Hooked_CreateMove(void* input, int slot, char active) {
+static void __fastcall Hooked_CreateMove(ICCSGOInput* input, int slot, char active) {
     // tick 开始
     ICUserCmd* cmd = CurrentUserCmd();
     HaloCS::Modules().OnTick(input, cmd, EventType::PRE);

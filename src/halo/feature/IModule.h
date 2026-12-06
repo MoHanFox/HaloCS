@@ -27,10 +27,7 @@ class IModule {
         virtual void OnDisable() {}
         // input = CCSGOInput*，cmd = 命令对象
         // PRE 里 cmd 可能还没生成（甚至为空），POST 里一定建好了
-        virtual void OnTick(void* input, ICUserCmd* cmd, EventType event) {}
-        // 引擎把输入状态写进一条输入历史记录时调用（服务端判定命中的依据）。
-        // 改完的 state 只在这一条记录里生效，钩子调用结束会自动还原。
-        virtual void OnWriteSubtickFromEntry(InputState* state) {}
+        virtual void OnTick(ICCSGOInput* input, ICUserCmd* cmd, EventType event) {}
         virtual void OnUpdate() {}
         // 在 ImGui 的 NewFrame 和 Render 之间调用
         virtual void OnRender() {}

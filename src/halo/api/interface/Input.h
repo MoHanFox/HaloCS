@@ -30,7 +30,7 @@ static_assert(offsetof(QAngle, z) == 0x20, "QAngle.z 偏移变了");
 static_assert(sizeof(QAngle) == 0x28, "QAngle 大小变了");
 
 // usercmd.proto CInButtonStatePB —— 要发给服务端的按键位
-struct ButtonStatePB {
+struct IButtonStatePB {
     void* vtable;                // 0x00
     void* metadata;              // 0x08
     std::uint32_t has_bits;      // 0x10
@@ -39,8 +39,8 @@ struct ButtonStatePB {
     std::uint64_t changed;       // 0x20  buttonstate2：这一条里变化的
     std::uint64_t scroll;        // 0x28  buttonstate3：滚轮
 };
-static_assert(offsetof(ButtonStatePB, held) == 0x18, "ButtonStatePB.held 偏移变了");
-static_assert(sizeof(ButtonStatePB) == 0x30, "ButtonStatePB 大小变了");
+static_assert(offsetof(IButtonStatePB, held) == 0x18, "ButtonStatePB.held 偏移变了");
+static_assert(sizeof(IButtonStatePB) == 0x30, "ButtonStatePB 大小变了");
 
 // CUserCmd.m_ButtonState —— 引擎当前的实时按键状态
 struct ButtonState {
@@ -53,7 +53,7 @@ static_assert(offsetof(ButtonState, held) == 0x08, "ButtonState.held 偏移变�
 static_assert(sizeof(ButtonState) == 0x20, "ButtonState 大小变了");
 
 // usercmd.proto CBaseUserCmdPB —— 移动、按键、视角都挂在它下面
-struct BaseUserCmdPB {
+struct IBaseUserCmdPB {
     void* vtable;                                // 0x00
     void* metadata;                              // 0x08
     std::uint32_t has_bits;                      // 0x10
@@ -63,7 +63,7 @@ struct BaseUserCmdPB {
     std::int32_t subtick_capacity;               // 0x24
     void* subtick_entries;                       // 0x28
     void* move_crc;                              // 0x30  std::string*
-    ButtonStatePB* buttons;                      // 0x38
+    IButtonStatePB* buttons;                      // 0x38
     QAngle* viewangles;                          // 0x40
     void* execution_notes;                       // 0x48
     std::int32_t legacy_command_number;          // 0x50
@@ -81,11 +81,11 @@ struct BaseUserCmdPB {
     std::int32_t cmd_flags;                      // 0x80
     std::uint32_t pawn_entity_handle;            // 0x84
 };
-static_assert(offsetof(BaseUserCmdPB, buttons) == 0x38, "BaseUserCmdPB.buttons 偏移变了");
-static_assert(offsetof(BaseUserCmdPB, viewangles) == 0x40, "BaseUserCmdPB.viewangles 偏移变了");
-static_assert(offsetof(BaseUserCmdPB, forwardmove) == 0x58, "BaseUserCmdPB.forwardmove 偏移变了");
-static_assert(offsetof(BaseUserCmdPB, leftmove) == 0x5C, "BaseUserCmdPB.leftmove 偏移变了");
-static_assert(sizeof(BaseUserCmdPB) == 0x88, "BaseUserCmdPB 大小变了");
+static_assert(offsetof(IBaseUserCmdPB, buttons) == 0x38, "BaseUserCmdPB.buttons 偏移变了");
+static_assert(offsetof(IBaseUserCmdPB, viewangles) == 0x40, "BaseUserCmdPB.viewangles 偏移变了");
+static_assert(offsetof(IBaseUserCmdPB, forwardmove) == 0x58, "BaseUserCmdPB.forwardmove 偏移变了");
+static_assert(offsetof(IBaseUserCmdPB, leftmove) == 0x5C, "BaseUserCmdPB.leftmove 偏移变了");
+static_assert(sizeof(IBaseUserCmdPB) == 0x88, "BaseUserCmdPB 大小变了");
 
 // cs_usercmd.proto CCSGOUserCmdPB —— 客户端发给服务端的顶层消息
 struct CsgoUserCmdPB {
@@ -97,7 +97,7 @@ struct CsgoUserCmdPB {
     std::int32_t history_size;                 // 0x20
     std::int32_t history_capacity;             // 0x24
     void* history_entries;                     // 0x28
-    BaseUserCmdPB* base;                       // 0x30  其余字段都在里面
+    IBaseUserCmdPB* base;                       // 0x30  其余字段都在里面
     bool left_hand_desired;                    // 0x38
     bool is_predicting_body_shot_fx;           // 0x39
     bool is_predicting_head_shot_fx;           // 0x3A
@@ -149,9 +149,9 @@ struct ICUserCmd {
     std::int32_t subtickState;      // 0x94  == 2 表示引擎在为 subtick 重跑同一条命令
 
     // 常用
-    cmd::BaseUserCmdPB* base() const { return csgoUserCmd.base; }
+    cmd::IBaseUserCmdPB* base() const { return csgoUserCmd.base; }
     cmd::QAngle* viewAngles() const { return base() ? base()->viewangles : nullptr; }
-    cmd::ButtonStatePB* sendButtons() const { return base() ? base()->buttons : nullptr; }
+    cmd::IButtonStatePB* sendButtons() const { return base() ? base()->buttons : nullptr; }
     std::uint64_t heldButtons() const { return buttonState.held; }
 
     // 这一 tick 的输入历史里有几条记录
@@ -186,10 +186,14 @@ static_assert(offsetof(ICUserCmd, buttonState) == 0x58, "ICUserCmd.buttonState �
 static_assert(offsetof(ICUserCmd, subtickState) == 0x94, "ICUserCmd.subtickState 偏移变了");
 static_assert(sizeof(ICUserCmd) == 0x98, "ICUserCmd 大小变了");
 
+// 空结构体：只是类型标签，引擎里对应 CCSGOInput 单例。
+// 有它才能让 API 签名自解释，也防止别人随手传个 void* 进来。
+struct ICCSGOInput {};
+
 // CreateMove_State / WriteSubtickFromEntry（client.dll + 0xCF7CF0）的第一个参数，
 // 按 DWORD 下标排布。函数会把它拷进 CCSGOInputHistoryEntryPB，
 // 那份记录就是服务端做延迟补偿和命中判定的依据。
-struct InputState {
+struct IInputState {
     std::uint32_t renderTickCount;      // [0]  → history +0x60
     std::uint32_t renderTickFraction;   // [1]  → history +0x64
     std::uint32_t playerTickCount;      // [2]  → history +0x68
@@ -211,11 +215,11 @@ struct InputState {
 
     std::uint32_t frameNumber;          // [20] → history +0x70
 };
-static_assert(sizeof(InputState) == 0x54, "InputState 大小变了");
-static_assert(offsetof(InputState, pitch) == 0x10, "InputState.pitch 不在 +0x10");
-static_assert(offsetof(InputState, shootPosX) == 0x1C, "InputState.shootPosX 偏移变了");
-static_assert(offsetof(InputState, targetEntityIndex) == 0x28, "InputState.targetEntityIndex 偏移变了");
-static_assert(offsetof(InputState, targetHeadPosCheck) == 0x2C, "InputState.targetHeadPosCheck 偏移变了");
-static_assert(offsetof(InputState, frameNumber) == 0x50, "InputState.frameNumber 偏移变了");
+static_assert(sizeof(IInputState) == 0x54, "IInputState 大小变了");
+static_assert(offsetof(IInputState, pitch) == 0x10, "InputState.pitch 不在 +0x10");
+static_assert(offsetof(IInputState, shootPosX) == 0x1C, "InputState.shootPosX 偏移变了");
+static_assert(offsetof(IInputState, targetEntityIndex) == 0x28, "InputState.targetEntityIndex 偏移变了");
+static_assert(offsetof(IInputState, targetHeadPosCheck) == 0x2C, "InputState.targetHeadPosCheck 偏移变了");
+static_assert(offsetof(IInputState, frameNumber) == 0x50, "InputState.frameNumber 偏移变了");
 
 #endif //HALOFORCS2_IUSERCMD_H

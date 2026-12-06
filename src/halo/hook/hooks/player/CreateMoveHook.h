@@ -21,5 +21,4 @@ public:
     bool IsOptional() const override { return true; }
 };
 
-
 #endif //HALOFORCS2_CREATEMOVEHOOK_H

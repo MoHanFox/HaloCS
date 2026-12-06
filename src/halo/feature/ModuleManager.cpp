@@ -22,19 +22,11 @@ void ModuleManager::OnUpdate() {
     }
 }
 
-void ModuleManager::OnTick(void* input, ICUserCmd* cmd, EventType event) {
+void ModuleManager::OnTick(ICCSGOInput* input, ICUserCmd* cmd, EventType event) {
     if (!cmd) { return; }
 
     for (auto* module : modules) {
         if (module->IsEnabled()) { module->OnTick(input, cmd, event); }
-    }
-}
-
-void ModuleManager::OnWriteSubtickFromEntry(InputState* state) {
-    if (!state) { return; }
-
-    for (auto* module : modules) {
-        if (module->IsEnabled()) { module->OnWriteSubtickFromEntry(state); }
     }
 }
 
