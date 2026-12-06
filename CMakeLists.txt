@@ -32,6 +32,7 @@ add_library(HaloForCS2 SHARED
         src/halo/hook/IHook.h
         src/halo/utils/memory/PatternScan.cpp
         src/halo/utils/memory/PatternScan.h
+        src/halo/utils/math/Math.h
         src/halo/hook/HookManager.cpp
         src/halo/hook/HookManager.h
         src/halo/hook/hooks/render/PresentHook.cpp
@@ -55,7 +56,8 @@ add_library(HaloForCS2 SHARED
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
         src/halo/hook/hooks/player/CreateMoveHook.cpp
         src/halo/hook/hooks/player/CreateMoveHook.h
-        src/halo/feature/modules/combot/AimBotTest.cpp
+        src/halo/feature/modules/combot/AntiAim.cpp
+        src/halo/feature/modules/combot/AimBot.cpp
 )
 
 target_include_directories(HaloForCS2 PRIVATE

@@ -4,64 +4,11 @@
 #include <imgui.h>
 #include <windows.h>
 
-#include <cmath>
-
 #include "src/halo/api/api.h"
 #include "src/halo/api/interface/Input.h"
 #include "src/halo/feature/IModule.h"
 #include "src/halo/menu/InputCancel/keybind.h"
-#include "src/supports/cs2/include/impl/entity_system.hpp"
-#include "src/supports/cs2/include/offsets/offsets.hpp"
-
-namespace {
-
-constexpr float kDegPerRad = 57.2957795f;
-constexpr float kEyeHeight = 64.0f;     // 眼睛高度（相对脚底），够用了
-constexpr float kHeadHeight = 66.0f;    // 目标点：大致头部高度
-
-struct Vec3 {
-    float x, y, z;
-};
-
-client::C_BaseEntity* LocalPawn() {
-    auto base = reinterpret_cast<uintptr_t>(GetModuleHandleW(L"client.dll"));
-    if (!base) { return nullptr; }
-
-    return *reinterpret_cast<client::C_BaseEntity**>(base + offsets::client::LocalPlayerPawn);
-}
-
-bool OriginOf(client::C_BaseEntity* ent, Vec3& out) {
-    if (!ent) { return false; }
-
-    auto* node = ent->m_pGameSceneNode();
-    if (!node) { return false; }
-
-    const auto origin = node->m_vecAbsOrigin();
-    out = { origin.x, origin.y, origin.z };
-    return true;
-}
-
-// 把 yaw 差折算到 [-180, 180]，否则从 179 到 -179 会转一大圈
-float YawDelta(float from, float to) {
-    float delta = to - from;
-    while (delta > 180.0f) { delta -= 360.0f; }
-    while (delta < -180.0f) { delta += 360.0f; }
-    return delta;
-}
-
-// 眼睛 -> 目标 的角度（Source 约定：pitch 向下为正，yaw 逆时针为正）
-void AngleTo(const Vec3& eye, const Vec3& target, float& pitch, float& yaw) {
-    const float dx = target.x - eye.x;
-    const float dy = target.y - eye.y;
-    const float dz = target.z - eye.z;
-
-    const float horizontal = std::sqrt(dx * dx + dy * dy);
-
-    pitch = -std::atan2(dz, horizontal) * kDegPerRad;
-    yaw = std::atan2(dy, dx) * kDegPerRad;
-}
-
-} // namespace
+#include "src/halo/utils/math/Math.h"
 
 
 class AimBotTest : public IModule {
@@ -132,6 +79,7 @@ private:
         aimYaw = curYaw + YawDelta(curYaw, targetYaw) * smooth;
         wantAim = true;
 
+        // 静默：把角度写进输入历史，服务端按它判定，本地镜头不动
         if (!silent) { return; }
 
         if (IInputState* inputHistory = GetInputState(input)) {
@@ -153,34 +101,26 @@ private:
     }
 
     bool FindTarget() {
-        auto* local = LocalPawn();
+        auto* local = GetLocalPlayer();
         if (!local) { return false; }
 
-        Vec3 localOrigin;
-        if (!OriginOf(local, localOrigin)) { return false; }
+        Vec3 localOrigin{};
+        if (!GetEntityOrigin(local, localOrigin)) { return false; }
 
         const Vec3 eye{ localOrigin.x, localOrigin.y, localOrigin.z + kEyeHeight };
-        const int localTeam = local->m_iTeamNum();
+        const int localTeam = GetEntityTeam(local);
 
         float bestFov = fovLimit;
         bool found = false;
 
-        for (int i = 1; i <= 64; ++i) {
-            auto* controller = reinterpret_cast<client::CCSPlayerController*>(
-                    CGameEntitySystem::GetEntityByIndex(i));
-            if (!controller || reinterpret_cast<uintptr_t>(controller) <= 0x10000) { continue; }
-
-            const int team = controller->m_iTeamNum();
-            if (team != 2 && team != 3) { continue; }
-
-            auto* pawn = reinterpret_cast<client::C_BaseEntity*>(controller->m_hPawn().Get());
+        for (int slot = 1; slot <= kMaxPlayerSlots; ++slot) {
+            auto* pawn = GetPlayerPawn(slot);
             if (!pawn || pawn == local) { continue; }
-            if (pawn->m_iHealth() <= 0) { continue; }
-            if (pawn->m_lifeState() != 0) { continue; }
-            if (pawn->m_iTeamNum() == localTeam) { continue; }
+            if (!IsEntityAlive(pawn)) { continue; }
+            if (GetEntityTeam(pawn) == localTeam) { continue; }
 
-            Vec3 origin;
-            if (!OriginOf(pawn, origin)) { continue; }
+            Vec3 origin{};
+            if (!GetEntityOrigin(pawn, origin)) { continue; }
 
             const Vec3 point{ origin.x, origin.y, origin.z + kHeadHeight };
 
@@ -204,8 +144,7 @@ private:
     bool enabled = false;
     bool silent = true;                 // 默认走静默
     bool requireKey = true;             // 是否必须按住瞄准键
-    // 默认只在开火那一 tick 改：平时保持真实角度，客户端和服务端不产生分歧，
-    // 否则每 tick 都在改，预测会一直对不上，帧率掉得厉害。
+    // 默认只在开火那一 tick 改：平时保持真实角度，客户端和服务端不产生分歧
     bool fireOnly = true;
     int aimKey = VK_XBUTTON2;
     float fovLimit = 12.0f;

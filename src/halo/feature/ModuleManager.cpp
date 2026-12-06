@@ -5,7 +5,8 @@
 #include "ModuleManager.h"
 
 #include "src/halo/menu/Menu.cpp"
-#include "src/halo/feature/modules/combot/AimBotTest.cpp"
+#include "src/halo/feature/modules/combot/AntiAim.cpp"
+#include "src/halo/feature/modules/combot/AimBot.cpp"
 #include "src/halo/feature/modules/movement/Bhop.cpp"
 #include "src/halo/feature/modules/render/Fov.cpp"
 
@@ -13,6 +14,8 @@ void ModuleManager::Initialization() {
     Add<Menu>()->SetEnabled(true);;
     Add<Bhop>()->SetEnabled(false);;
     Add<Fov>()->SetEnabled(false);;
+    // 顺序有意义：AntiAim 在 AimBot 之前，先写反瞄准角度，自瞄需要时再覆盖
+    Add<AntiAim>()->SetEnabled(false);
     Add<AimBotTest>()->SetEnabled(false);
 }
 

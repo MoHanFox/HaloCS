@@ -25,7 +25,7 @@ public:
 
         // 空中：清掉跳跃位。这一步是连跳的关键——
         // 不清的话，引擎会把"一直按着"当成没有新按下，只跳一次。
-        if (!IsOnGround()) {
+        if (!IsOnGround_LocalPlayer()) {
             cmd->buttonState.held &= ~cmd::IN_JUMP;
             cmd->buttonState.changed &= ~cmd::IN_JUMP;
 
@@ -75,7 +75,7 @@ public:
         ImGui::Checkbox("Force jump (ignore key)", &forceJump);
 
         ImGui::Separator();
-        ImGui::Text("On ground : %s", IsOnGround() ? "yes" : "no");
+        ImGui::Text("On ground : %s", IsOnGround_LocalPlayer() ? "yes" : "no");
         ImGui::Text("Jumping   : %s", jumping ? "yes" : "no");
 
         ImGui::End();
