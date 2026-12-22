@@ -1,5 +1,5 @@
 {
-  "cs2_build": 14201,
+  "cs2_build": 14202,
   "feature_count": 6,
   "features": [
     {
@@ -70,7 +70,7 @@
             "module": "client.dll",
             "name": "dwEntityList",
             "note": "CGameEntitySystem*",
-            "value": "0x27145B0"
+            "value": "0x2714590"
           },
           {
             "module": "client.dll",
@@ -338,7 +338,7 @@
             "module": "client.dll",
             "name": "dwEntityList",
             "note": "CGameEntitySystem*",
-            "value": "0x27145B0"
+            "value": "0x2714590"
           },
           {
             "module": "client.dll",
@@ -687,7 +687,7 @@
             "prototype": "__int64 __fastcall FrameStageNotify(__int64 a1, int a2)",
             "purpose": "gather player data on the game thread",
             "role": "hook",
-            "rva": "0xB67EA0"
+            "rva": "0xB67ED0"
           },
           {
             "module": "client.dll",
@@ -888,7 +888,7 @@
             "prototype": "void __fastcall OverrideView(__int64 a1, __int64 a2)",
             "purpose": "ClientMode::OverrideView(this, CViewSetup*)",
             "role": "hook",
-            "rva": "0xD004A0"
+            "rva": "0xD004D0"
           }
         ],
         "globals": [
@@ -1031,7 +1031,7 @@
             "module": "client.dll",
             "name": "dwEntityList",
             "note": "CGameEntitySystem*",
-            "value": "0x27145B0"
+            "value": "0x2714590"
           }
         ],
         "notes": [
@@ -1297,7 +1297,7 @@
             "prototype": "void __fastcall CreateMove(_QWORD *a1, int a2, char a3)",
             "purpose": "CCSGOInput::CreateMove: aim here",
             "role": "hook",
-            "rva": "0xB60580"
+            "rva": "0xB605B0"
           },
           {
             "module": "client.dll",
@@ -1306,7 +1306,7 @@
             "prototype": "__int64 *__fastcall GetViewAngles(__int64 a1, int a2)",
             "purpose": "current view (input, slot 0)",
             "role": "call",
-            "rva": "0xB6BA40"
+            "rva": "0xB6BA70"
           },
           {
             "module": "client.dll",
@@ -1315,7 +1315,7 @@
             "prototype": "void __fastcall SetViewAngles(__int64 a1, int a2, __int64 *a3)",
             "purpose": "apply the new view (input, slot 0, &angles)",
             "role": "call",
-            "rva": "0xB7B990"
+            "rva": "0xB7B9C0"
           },
           {
             "module": "client.dll",
@@ -1787,7 +1787,7 @@
             "prototype": "__int64 __fastcall FrameStageNotify(__int64 a1, int a2)",
             "purpose": "apply after the network update",
             "role": "hook",
-            "rva": "0xB67EA0"
+            "rva": "0xB67ED0"
           },
           {
             "module": "client.dll",
@@ -1796,7 +1796,7 @@
             "prototype": "void __fastcall C_EconItemView_SetAttribute(__int64 a1)",
             "purpose": "paint attributes on the item view",
             "role": "call",
-            "rva": "0x11A3100"
+            "rva": "0x11A4560"
           },
           {
             "module": "client.dll",
@@ -1814,7 +1814,7 @@
             "prototype": "__int64 __fastcall C_CSWeaponBase_UpdateCompositeMaterial(__int64 *a1, char a2)",
             "purpose": "rebuild the composite material",
             "role": "call",
-            "rva": "0x14E8FF0"
+            "rva": "0x14EA450"
           },
           {
             "module": "client.dll",
@@ -1841,7 +1841,7 @@
             "prototype": "void __fastcall C_EconItemView_InvalidateDescription(__int64 a1)",
             "purpose": "refresh the HUD name",
             "role": "call",
-            "rva": "0x119EBD0"
+            "rva": "0x11A0030"
           }
         ],
         "globals": [],
@@ -2064,7 +2064,7 @@
             "prototype": "__int64 __fastcall FrameStageNotify(__int64 a1, int a2)",
             "purpose": "apply after the network update",
             "role": "hook",
-            "rva": "0xB67EA0"
+            "rva": "0xB67ED0"
           },
           {
             "module": "client.dll",
@@ -2082,7 +2082,7 @@
             "prototype": "__int64 __fastcall C_CSWeaponBase_GetModelPath(__int64 a1)",
             "purpose": "model for the item view's definition",
             "role": "call",
-            "rva": "0x1191AC0"
+            "rva": "0x1192F20"
           },
           {
             "module": "client.dll",
@@ -2100,7 +2100,7 @@
             "prototype": "void __fastcall C_EconItemView_SetAttribute(__int64 a1)",
             "purpose": "paint attributes",
             "role": "call",
-            "rva": "0x11A3100"
+            "rva": "0x11A4560"
           },
           {
             "module": "client.dll",

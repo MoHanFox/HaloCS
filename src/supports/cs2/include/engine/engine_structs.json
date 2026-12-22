@@ -1,5 +1,5 @@
 {
-  "build_number": 14201,
+  "build_number": 14202,
   "note": "Non-schema client struct layouts, hand-verified. Function/instance RVAs are resolved from this dump's patterns.",
   "struct_count": 12,
   "structs": [
@@ -23,32 +23,32 @@
         {
           "name": "CreateMove",
           "pattern": "CreateMove",
-          "rva": "0xB60580"
+          "rva": "0xB605B0"
         },
         {
           "name": "GetViewAngles",
           "pattern": "GetViewAngles",
-          "rva": "0xB6BA40"
+          "rva": "0xB6BA70"
         },
         {
           "name": "SetViewAngles",
           "pattern": "SetViewAngles",
-          "rva": "0xB7B990"
+          "rva": "0xB7B9C0"
         },
         {
           "name": "ProcessInputEvent",
           "pattern": "CCSGOInput_ProcessInputEvent",
-          "rva": "0xB76F10"
+          "rva": "0xB76F40"
         },
         {
           "name": "ReadFrameInput",
           "pattern": "CCSGOInput_ReadFrameInput",
-          "rva": "0xD02C20"
+          "rva": "0xD02C50"
         },
         {
           "name": "AddInputHistoryEntry",
           "pattern": "CCSGOInput_AddInputHistoryEntry",
-          "rva": "0xCDAA70"
+          "rva": "0xCDAA90"
         }
       ],
       "instance": "static object embedded in client.dll (no deref); pCSGOInput is a global POINTER to this same object",
@@ -362,7 +362,7 @@
         {
           "name": "SerializeMoveCrc",
           "pattern": "CBaseUserCmdPB_SerializeMoveCrc",
-          "rva": "0x1234090"
+          "rva": "0x12354F0"
         }
       ],
       "instance": "protobuf message: +0x00 vtable, +0x08 internal metadata/arena, fields from +0x10 (has_bits) - offsets below are from the message start",
@@ -768,7 +768,7 @@
         {
           "name": "OverrideView",
           "pattern": "OverrideView",
-          "rva": "0xD004A0"
+          "rva": "0xD004D0"
         }
       ],
       "instance": "passed to OverrideView in rdx",

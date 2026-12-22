@@ -73,9 +73,6 @@ Testing/
 !src/supports/minHook_debug_x64/lib/*.a
 !src/supports/minHook_debug_x64/bin/*.dll
 
-# cs2-dumper 生成的 SDK 头文件，不入库
-src/sdk/
-
 # IDE
 .idea/
 

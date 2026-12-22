@@ -47,22 +47,16 @@ public:
             bhopModule->SetEnabled(bhopState);
         }
         ImGui::Separator();
-        auto* antiAimModule = HaloCS::Modules().GetModuleByName("AntiAim");
-        bool antiAimState = antiAimModule ? antiAimModule->IsEnabled() : false;
-        if (ImGui::Checkbox("AntiAim", &antiAimState) && antiAimModule) {
-            antiAimModule->SetEnabled(antiAimState);
-        }
-        ImGui::Separator();
-        auto* aaVisualModule = HaloCS::Modules().GetModuleByName("AAVisual");
-        bool aaVisualState = aaVisualModule ? aaVisualModule->IsEnabled() : false;
-        if (ImGui::Checkbox("AA Visual", &aaVisualState) && aaVisualModule) {
-            aaVisualModule->SetEnabled(aaVisualState);
-        }
-        ImGui::Separator();
         auto* aimModule = HaloCS::Modules().GetModuleByName("AimBotTest");
         bool aimState = aimModule ? aimModule->IsEnabled() : false;
         if (ImGui::Checkbox("AimBotTest", &aimState) && aimModule) {
             aimModule->SetEnabled(aimState);
+        }
+        ImGui::Separator();
+        auto* recoilModule = HaloCS::Modules().GetModuleByName("AutoRecoil");
+        bool recoilState = recoilModule ? recoilModule->IsEnabled() : false;
+        if (ImGui::Checkbox("Auto Recoil", &recoilState) && recoilModule) {
+            recoilModule->SetEnabled(recoilState);
         }
         ImGui::Separator();
 

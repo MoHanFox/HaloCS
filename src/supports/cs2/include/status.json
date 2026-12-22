@@ -1,6 +1,6 @@
 {
   "auto_healed": [],
-  "build_number": 14201,
+  "build_number": 14202,
   "checks": [
     {
       "detail": "552 of 578 entries resolve; 26 need re-anchoring",
@@ -194,11 +194,11 @@
         },
         {
           "global": "dwBuildNumber",
-          "global_rva": "0x6B2D1C",
+          "global_rva": "0x6B2D18",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pBuildNumber",
-          "signature_rva": "0x6B2D1C"
+          "signature_rva": "0x6B2D18"
         },
         {
           "global": "dwNetworkGameClient",
@@ -210,23 +210,23 @@
         },
         {
           "global": "dwWindowWidth",
-          "global_rva": "0x9B42D0",
+          "global_rva": "0x9B42D8",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pWindowWidth",
-          "signature_rva": "0x9B42D0"
+          "signature_rva": "0x9B42D8"
         },
         {
           "global": "dwWindowHeight",
-          "global_rva": "0x9B42D4",
+          "global_rva": "0x9B42DC",
           "module": "engine2.dll",
           "ok": true,
           "signature": "pWindowHeight",
-          "signature_rva": "0x9B42D4"
+          "signature_rva": "0x9B42DC"
         },
         {
           "global": "dwSoundSystem",
-          "global_rva": "0x532470",
+          "global_rva": "0x532440",
           "module": "soundsystem.dll",
           "ok": false,
           "signature": "pSoundSystem",
@@ -327,12 +327,12 @@
       "status": "warn"
     }
   ],
-  "client_version": "2000951",
+  "client_version": "2000955",
   "dumper_version": "2.1.8",
-  "generated_at": "2026-12-05T18:20:34.350061100+08:00",
+  "generated_at": "2026-12-22T19:28:15.256896200+08:00",
   "note": "Written by cs2-sdk after every dump. `ok` is false when a check failed; warnings list what to look at. The auto-dump pipeline adds `update`, `auto_healed` and `known_issues`.",
   "ok": false,
-  "patch_version": "1.42.0.1",
+  "patch_version": "1.42.0.2",
   "signatures": {
     "found": 552,
     "missing": [

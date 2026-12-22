@@ -1,6 +1,6 @@
 // convars.hpp — CS2 ConVar / ConCommand catalogue (auto-generated)
-// build: 14201
-// 4140 convars, 1231 commands. Read-only snapshot of the tier0 CCvar registry.
+// build: 14202
+// 4140 convars, 1193 commands. Read-only snapshot of the tier0 CCvar registry.
 #pragma once
 
 // === ConVars ===
@@ -75,8 +75,8 @@
 // ammo_buckshot_impulse                                     float32  600                   FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // You must enable tweaking via tweak_ammo_impulses to use this value.
 // ammo_buckshot_max                                         int32    32                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // ammo_grenade_limit_default                                int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
-// ammo_grenade_limit_flashbang                              int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
-// ammo_grenade_limit_total                                  int32    3                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
+// ammo_grenade_limit_flashbang                              int32    2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
+// ammo_grenade_limit_total                                  int32    4                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // ammo_item_limit_adrenaline                                int32    5                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // ammo_item_limit_healthshot                                int32    4                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // anim_decode_forcewritealltransforms                       bool     false                 FCVAR_DEVELOPMENTONLY  // Force BatchAnimationDecode to write transformations for all bones
@@ -141,7 +141,7 @@
 // bot_allow_sub_machine_guns                                bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero, bots may use sub-machine guns.
 // bot_auto_follow                                           bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero, bots with high co-op may automatically follow a nearby human player.
 // bot_auto_vacate                                           bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero, bots will automatically leave to make room for human players.
-// bot_autodifficulty_threshold_high                         float32  5                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Upper bound above Average Human Contribution Score that a bot must be above to change its difficulty
+// bot_autodifficulty_threshold_high                         float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Upper bound above Average Human Contribution Score that a bot must be above to change its difficulty
 // bot_autodifficulty_threshold_low                          float32  -2                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Lower bound below Average Human Contribution Score that a bot must be below to change its difficulty
 // bot_chatter                                               string   normal                FCVAR_GAMEDLL|FCVAR_RELEASE  // Control how bots talk. Allowed values: 'off', 'radio', 'minimal', or 'normal'.
 // bot_chatter_use_rr                                        bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL  // 0 = Use old bot chatter system, 1 = Use response rules
@@ -151,9 +151,9 @@
 // bot_debug                                                 int32    0                     FCVAR_GAMEDLL|FCVAR_CHEAT  // For internal testing purposes.
 // bot_debug_target                                          int32    0                     FCVAR_GAMEDLL|FCVAR_CHEAT  // For internal testing purposes.
 // bot_defense_rush_chance                                   float32  33                    FCVAR_GAMEDLL|FCVAR_CHEAT  // Are the defense bots going to rush.
-// bot_defer_to_human_goals                                  bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero and there is a human on the team, the bots will not do the scenario tasks.
+// bot_defer_to_human_goals                                  bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero and there is a human on the team, the bots will not do the scenario tasks.
 // bot_defer_to_human_items                                  bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero and there is a human on the team, the bots will not get scenario items.
-// bot_difficulty                                            int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Defines the skill of bots joining the game.  Values are: 0=easy, 1=normal, 2=hard, 3=expert.
+// bot_difficulty                                            int32    2                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Defines the skill of bots joining the game.  Values are: 0=easy, 1=normal, 2=hard, 3=expert.
 // bot_dont_shoot                                            bool     false                 FCVAR_GAMEDLL|FCVAR_CHEAT|FCVAR_RELEASE  // If nonzero, bots will not fire weapons (for debugging).
 // bot_eco_limit                                             float32  2000                  FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero, bots will not buy if their money falls below this amount.
 // bot_flipout                                               bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // If nonzero, bots use no CPU for AI. Instead, they run around randomly.
@@ -177,7 +177,7 @@
 <weaponclass> will be replaced with the bot's desired weapon class.
 <skill> will be replaced with a 0-100 representation of the bot
 // bot_quota                                                 int32    10                    FCVAR_GAMEDLL|FCVAR_RELEASE  // Determines the total number of bots in the game.
-// bot_quota_mode                                            string   normal                FCVAR_GAMEDLL|FCVAR_RELEASE  // Determines the type of quota.
+// bot_quota_mode                                            string   fill                  FCVAR_GAMEDLL|FCVAR_RELEASE  // Determines the type of quota.
 Allowed values: 'normal', 'fill', and 'match'.
 If 'fill', the server will adjust bots to keep N players in the game, where N is bot_quota.
 If 'match', the server will maintain a 1:N ratio of humans to bots, where N is bot_quot
@@ -212,8 +212,8 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // c_thirdpersonshoulderdist                                 float32  40                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // c_thirdpersonshoulderheight                               float32  5                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // c_thirdpersonshoulderoffset                               float32  20                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// cachedvalue_count_partybrowser                            int32    1796405765            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// cachedvalue_count_teammates                               int32    1796405774            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cachedvalue_count_partybrowser                            int32    1797938700            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// cachedvalue_count_teammates                               int32    1797938705            FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // cam_collision                                             int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // When in thirdperson and cam_collision is set to 1, an attempt is made to keep the camera from passing though walls.
 // cam_idealdelta                                            float32  4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Controls the speed when matching offset to ideal angles in thirdperson view
 // cam_idealdist                                             float32  150                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE
@@ -231,27 +231,27 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cash_player_drop_on_death                                 int32    0                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_drop_on_death_stack_value                     int32    250                   FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_get_killed                                    int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_player_interact_with_hostage                         int32    150                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_player_interact_with_hostage                         int32    300                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_killed_enemy_default                          int32    300                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_killed_enemy_factor                           float32  1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_killed_hostage                                int32    -1000                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_killed_teammate                               int32    -300                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_rescued_hostage                               int32    1000                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_player_respawn_amount                                int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_bonus_shorthanded                               int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_bonus_shorthanded                               int32    1000                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_elimination_bomb_map                            int32    3250                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_elimination_hostage_map_ct                      int32    2000                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_elimination_hostage_map_t                       int32    1000                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_elimination_hostage_map_ct                      int32    3000                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_elimination_hostage_map_t                       int32    3000                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_hostage_alive                                   int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_hostage_interaction                             int32    500                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_hostage_interaction                             int32    600                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_loser_bonus                                     int32    1400                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_loser_bonus_consecutive_rounds                  int32    500                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_per_dead_enemy                                  int32    50                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_planted_bomb_but_defused                        int32    600                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_rescued_hostage                                 int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_rescued_hostage                                 int32    600                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_terrorist_win_bomb                              int32    3500                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_win_by_defusing_bomb                            int32    3250                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
-// cash_team_win_by_hostage_rescue                           int32    3500                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_win_by_defusing_bomb                            int32    3500                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
+// cash_team_win_by_hostage_rescue                           int32    2900                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_win_by_time_running_out_bomb                    int32    3250                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_win_by_time_running_out_hostage                 int32    3250                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // cash_team_winner_bonus_consecutive_rounds                 int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
@@ -324,32 +324,32 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_color                                                  int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_USERINFO  // Preferred teammate color
 // cl_connectionretrytime_p2p                                float32  20                    FCVAR_RELEASE  // Number of seconds over which to spread retry attempts for P2P.
 // cl_cq_min_queue                                           int32    0                     FCVAR_USERINFO  // Used by the client to inform the server of their desired queue length.  Derived from cl_tickpacket_recvmargin_desired and cl_tickpacket_desired_queuelength
-// cl_crosshair_drawoutline                                  int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Draw a black outline around the crosshair for better visibility. 0 = No outline, 1 = Full outline, 2 = Half outline
+// cl_crosshair_drawoutline                                  int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Draw a black outline around the crosshair for better visibility. 0 = No outline, 1 = Full outline, 2 = Half outline
 // cl_crosshair_dynamic_maxdist_splitratio                   float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Style 2 only: how the bar length is divided between inner and outer bars once split. inner = cl_crosshairsize * (1 - ratio), outer = cl_crosshairsize * ratio. [0 - 1]
 // cl_crosshair_dynamic_splitalpha_innermod                  float32  0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Style 2 only: alpha multiplier for the INNER crosshair bars once they have split. [0 - 1]
 // cl_crosshair_dynamic_splitalpha_outermod                  float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Style 2 only: alpha multiplier for the OUTER crosshair bars once they have split. [0.3 - 1]
-// cl_crosshair_dynamic_splitdist                            int32    4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Style 2: distance at which the crosshair bars split in two.
-// cl_crosshair_dynamic_spread_limit                         int32    255                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // The additional distance the dynamic elements are allowed to spread out to from the baseline of 128 pixels.
+// cl_crosshair_dynamic_splitdist                            int32    3                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Style 2: distance at which the crosshair bars split in two.
+// cl_crosshair_dynamic_spread_limit                         int32    242                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // The additional distance the dynamic elements are allowed to spread out to from the baseline of 128 pixels.
 // cl_crosshair_friendly_warning                             int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // 0: off, 1: on
-// cl_crosshair_gap                                          int32    6                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Offset added to the gap between the crosshair center and the bars.
-// cl_crosshair_length                                       int32    12                    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Length of each crosshair bar, scaled with screen resolution
-// cl_crosshair_recoil                                       bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair follows the weapon's predicted recoil (aim punch)
-// cl_crosshair_screen_height                                int32    1600                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // The res at which the user authored their size settings at - changes whenever a size setting is updated
+// cl_crosshair_gap                                          int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Offset added to the gap between the crosshair center and the bars.
+// cl_crosshair_length                                       int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Length of each crosshair bar, scaled with screen resolution
+// cl_crosshair_recoil                                       bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair follows the weapon's predicted recoil (aim punch)
+// cl_crosshair_screen_height                                int32    1200                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // The res at which the user authored their size settings at - changes whenever a size setting is updated
 // cl_crosshair_sniper_width                                 int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // If >1 sniper scope cross lines gain extra width (1 for single-pixel hairline)
 // cl_crosshair_t                                            bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // T-style crosshair: hide the top bar
-// cl_crosshair_thickness                                    int32    3                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Thickness of the crosshair bars and circle, scaled with screen resolution (minimum 1 pixel)
+// cl_crosshair_thickness                                    int32    1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Thickness of the crosshair bars and circle, scaled with screen resolution (minimum 1 pixel)
 // cl_crosshairalpha                                         int32    200                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_crosshaircolor_a                                       int32    255                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair opacity. 0 = fully transparent, 255 = fully opaque
 // cl_crosshaircolor_b                                       int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair color, blue component
 // cl_crosshaircolor_g                                       int32    255                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair color, green component
-// cl_crosshaircolor_r                                       int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair color, red component
+// cl_crosshaircolor_r                                       int32    135                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair color, red component
 // cl_crosshairdot                                           bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Draw a dot at the center of the crosshair
 // cl_crosshairoutline_a                                     int32    255                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair outline opacity. 0 = fully transparent, 255 = fully opaque
 // cl_crosshairoutline_b                                     int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair outline color, blue component
 // cl_crosshairoutline_g                                     int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair outline color, green component
 // cl_crosshairoutline_r                                     int32    0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair outline color, red component
 // cl_crosshairsize                                          float32  3.9                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
-// cl_crosshairstyle                                         int32    7                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair style. 0 = Dynamic Cross, 1 = Dynamic Circle, 2 = Dynamic Cross (Legacy), 3 = Static Circle, 4 = Static Cross, 5 = Static Cross (Shot Feedback), 6 = Dot Only, 7 = Dynamic Quad, 8 = Static Square, 9 = Static Quad.
+// cl_crosshairstyle                                         int32    4                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Crosshair style. 0 = Dynamic Cross, 1 = Dynamic Circle, 2 = Dynamic Cross (Legacy), 3 = Static Circle, 4 = Static Cross, 5 = Static Cross (Shot Feedback), 6 = Dot Only, 7 = Dynamic Quad, 8 = Static Square, 9 = Static Quad.
 // cl_crosshairthickness                                     float32  0.6                   FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // cl_csgo_shoot_debugvis_rdp_text_l                         int32    10                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_csgo_shoot_debugvis_rdp_text_x                         int32    45                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -403,7 +403,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_drawhud_specvote                                       bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // 1: default; 0: disables vote UI for spectators
 // cl_embedded_stream_audio_volume                           float32  0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Embedded stream audio volume
 // cl_embedded_stream_audio_volume_xmaster                   bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE  // Whether embedded stream audio volume gets multiplied by master volume
-// cl_embedded_stream_video_playing                          float32  0.00990099            FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Embedded stream video playing state
+// cl_embedded_stream_video_playing                          float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Embedded stream video playing state
 // cl_enable_party_voice                                     bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // cl_ent_attachment_filter_substrings                       string                         FCVAR_CLIENTDLL|FCVAR_CHEAT  // If an attachment's name has any of the given substrings in it, it will be displayed. Substrings can be delimited by the ',' or '|' character.
 // cl_ent_joint_axis_size                                    float32  4                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
@@ -513,7 +513,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_ironsight_dot_scale                                    float32  1                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Scope dot scale
 // cl_ironsight_filter_alpha                                 float32  1                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Ironsight filter alpha
 // cl_ironsight_min_channel_color                            float32  0.3                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Ironsight min channel color value
-// cl_ironsight_usecrosshaircolor                            bool     false                 FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Should the scope dot match the user's crosshair color
+// cl_ironsight_usecrosshaircolor                            bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER  // Should the scope dot match the user's crosshair color
 // cl_itemimages_dynamically_generated                       uint32   2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // 2: use render-targets; 0: disk assets only
 // cl_jitter_bad_threshold_up                                float32  10                    FCVAR_USERINFO  // When upstream packet jitter in a frame exceeds this threshold (ms), the frame is considered to have 'irregular delivery'.  This is a derived value and should not be modified manually
 // cl_joystick_enabled                                       bool     false                 FCVAR_ARCHIVE  // Enable joystick input
@@ -688,7 +688,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // cl_sequence_model_substring                               string                         FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_server_graphic1_enable                                 bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // When enabled, 360x60 (<16kb) image file will be displayed to on-server spectators.
 // cl_server_graphic2_enable                                 bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // When enabled, 220x45 (<16kb) image file will be displayed to on-server spectators.
-// cl_session                                                string   $0                    FCVAR_DEVELOPMENTONLY|FCVAR_SERVER_CAN_EXECUTE
+// cl_session                                                string                         FCVAR_DEVELOPMENTONLY|FCVAR_SERVER_CAN_EXECUTE
 // cl_show_bombs                                             bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_show_camera_position                                   bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // cl_show_clan_in_death_notice                              bool     true                  FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Is set, the clan name will show next to player names in the death notices.
@@ -839,11 +839,11 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // composite_material_use_gpu_endpoint_optimization          bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // composite_material_use_gpu_perceptual_error_metric        bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // compositematerial_showdebugwindow                         bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_REPLICATED|FCVAR_CHEAT|FCVAR_MENUBAR_ITEM  // Source2/Composite Material Debug
-// con_enable                                                bool     false                 FCVAR_ARCHIVE|FCVAR_PER_USER  // Allows the console to be activated.
+// con_enable                                                bool     true                  FCVAR_ARCHIVE|FCVAR_PER_USER  // Allows the console to be activated.
 // con_logfile_suffix                                        string                         FCVAR_DEVELOPMENTONLY  // Suffix to append to the console log, may be changed to reopen the log
 // connect_lobby                                             uint64   0                     FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Sets the lobby ID to connect to on start.
 // contributionscore_assist                                  int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score added for an assist
-// contributionscore_assist_reqs                             int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // extra requirements to earn contribution score for an assist
+// contributionscore_assist_reqs                             int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // extra requirements to earn contribution score for an assist
 // contributionscore_bomb_defuse_major                       int32    3                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score for defusing a bomb while at least one enemy remains alive
 // contributionscore_bomb_defuse_minor                       int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score for defusing a bomb after eliminating enemy team
 // contributionscore_bomb_exploded                           int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score awarded to bomb planter and terrorists remaining alive if bomb explosion wins the round
@@ -855,7 +855,7 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // contributionscore_hostage_rescue_minor                    int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score added to all alive CTs per hostage rescued
 // contributionscore_kill                                    int32    2                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score added for a kill
 // contributionscore_kill_factor                             float32  0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // percentage of victim's contribution score to award to their killer as a bonus
-// contributionscore_kill_reqs                               int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // extra requirements to earn contribution score for a kill
+// contributionscore_kill_reqs                               int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // extra requirements to earn contribution score for a kill
 // contributionscore_objective_kill                          int32    3                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score added for an objective related kill
 // contributionscore_participation                           int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score awarded to players for active participation in the round
 // contributionscore_suicide                                 int32    -2                    FCVAR_GAMEDLL|FCVAR_RELEASE  // amount of contribution score for a suicide, normally negative
@@ -1086,10 +1086,10 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // fade_debug_splitscreen_slot                               int32    -1                    FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // ff_damage_bullet_penetration                              float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If friendly fire is off, this will scale the penetration power and damage a bullet does when penetrating another friendly player
 // ff_damage_decoy_explosion                                 bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Enables or disables team damage from decoy detonation
-// ff_damage_reduction_bullets                               float32  0.1                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to reduce damage done to teammates when shot.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
-// ff_damage_reduction_grenade                               float32  0.25                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to reduce damage done to teammates by a thrown grenade.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
+// ff_damage_reduction_bullets                               float32  0.33                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to reduce damage done to teammates when shot.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
+// ff_damage_reduction_grenade                               float32  0.85                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to reduce damage done to teammates by a thrown grenade.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
 // ff_damage_reduction_grenade_self                          float32  1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to damage a player does to himself with his own grenade.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
-// ff_damage_reduction_other                                 float32  0.25                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to reduce damage done to teammates by things other than bullets and grenades.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
+// ff_damage_reduction_other                                 float32  0.4                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How much to reduce damage done to teammates by things other than bullets and grenades.  Range is from 0 - 1 (with 1 being damage equal to what is done to an enemy)
 // filesystem_buffer_size                                    int32    0                     FCVAR_DEVELOPMENTONLY  // Size of per file buffers. 0 for none
 // filesystem_fake_latency                                   int32    0                     FCVAR_DEVELOPMENTONLY
 // filesystem_max_stdio_read                                 int32    16                    FCVAR_DEVELOPMENTONLY
@@ -1174,11 +1174,11 @@ If 'match', the server will maintain a 1:N ratio of humans to bots, where N is b
 // g_ragdoll_important_maxcount                              int32    2                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
 // g_ragdoll_lvfadespeed                                     int32    100                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // g_ragdoll_maxcount                                        int32    5                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
-// game_mode                                                 int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The current game mode (based on game type). See GameModes.txt.
+// game_mode                                                 int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The current game mode (based on game type). See GameModes.txt.
 // game_online                                               bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The current game is online.
 // game_particle_manager_requeue_messages                    bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // game_public                                               bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // The current game is public.
-// game_type                                                 int32    3                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The current game type. See GameModes.txt.
+// game_type                                                 int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The current game type. See GameModes.txt.
 // gameevents_showeventlisteners                             bool     false                 FCVAR_DEVELOPMENTONLY  // Show listening addition/removals
 // gameevents_showevents                                     int32    0                     FCVAR_DEVELOPMENTONLY  // Dump game events to console. (1 = Show Signaling, 2 = Show Posting also).
 // gameinstructor_enable                                     bool     false                 FCVAR_CLIENTDLL|FCVAR_RELEASE  // Display in game lessons that teach new players.
@@ -1574,7 +1574,7 @@ If the server is behind NAT, y
 // mp_buy_allow_guns                                         int32    255                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Whether players can purchase guns: pistols (1), SMGs (2), rifles (4), shotguns (8), sniper rifles (16), heavy MGs (32).
 // mp_buy_anywhere                                           int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // When set, players can buy anywhere, not only in buyzones. 0 = default. 1 = both teams. 2 = Terrorists. 3 = Counter-Terrorists.
 // mp_buy_during_immunity                                    int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // When set, players can buy when immune, ignoring buytime. 0 = default. 1 = both teams. 2 = Terrorists. 3 = Counter-Terrorists.
-// mp_buytime                                                float32  90                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds after round start players can buy items for.
+// mp_buytime                                                float32  20                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds after round start players can buy items for.
 // mp_c4_cannot_be_defused                                   bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If set, the planted c4 cannot be defused.
 // mp_c4timer                                                int32    40                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // how long from when the C4 is armed until it blows
 // mp_chattime                                               int32    10                    FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // amount of time players can chat after the game is over
@@ -1636,17 +1636,17 @@ If the server is behind NAT, y
 // mp_flinch_punch_scale                                     float32  3                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT  // Scalar for first person view punch when getting hit.
 // mp_footsteps_serverside                                   bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // Makes the server always play footstep sounds. Clients never calculate footstep sounds locally, instead relying on the server.
 // mp_force_pick_time                                        float32  15                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The amount of time a player has on the team screen to make a selection before being auto-teamed
-// mp_forcecamera                                            int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Restricts spectator modes for dead players
+// mp_forcecamera                                            int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Restricts spectator modes for dead players
 // mp_forcerespawn                                           bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_NOTIFY
 // mp_fraglimit                                              int32    0                     FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_RELEASE
 // mp_free_armor                                             int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines whether kevlar (1+) and/or helmet (2+) are given automatically.
-// mp_freezetime                                             int32    6                     FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // how many seconds to keep players frozen when the round starts
-// mp_friendlyfire                                           bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Allows team members to injure other members of their team
+// mp_freezetime                                             int32    15                    FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // how many seconds to keep players frozen when the round starts
+// mp_friendlyfire                                           bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Allows team members to injure other members of their team
 // mp_give_player_c4                                         bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Whether this map should spawn a c4 bomb for a player or not.
 // mp_global_damage_per_second                               float32  0                     FCVAR_GAMEDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If above 0, deal non-lethal damage to players over time.
 // mp_guardian_bomb_plant_custom_x_mark_location             string                         FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // x,y,z to display an X for the bomb plant in guardian missions with custom bomb plant boundaries.
 // mp_guardian_target_site                                   int32    -1                    FCVAR_GAMEDLL|FCVAR_RELEASE  // If set to the index of a bombsite, will cause random spawns to be only created near that site.
-// mp_halftime                                               bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines whether the match switches sides in a halftime event.
+// mp_halftime                                               bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines whether the match switches sides in a halftime event.
 // mp_halftime_duration                                      float32  15                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Target number of seconds that halftime lasts; shortened if team intros are active
 // mp_halftime_pausematch                                    int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Set to 1 to pause match after halftime countdown elapses. Match must be resumed by vote or admin.
 // mp_halftime_pausetimer                                    int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Set to 1 to stay in halftime indefinitely. Set to 0 to resume the timer.
@@ -1673,7 +1673,7 @@ If the server is behind NAT, y
 // mp_match_restart_delay                                    int32    25                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Time (in seconds) until a match restarts.
 // mp_max_armor                                              int32    2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines the highest level of armor allowed to be purchased. (0) None, (1) Kevlar, (2) Helmet
 // mp_maxmoney                                               int32    16000                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // maximum amount of money allowed in a player's account
-// mp_maxrounds                                              int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // max number of rounds to play before server changes maps
+// mp_maxrounds                                              int32    24                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // max number of rounds to play before server changes maps
 // mp_min_halftime_duration                                  float32  8.5                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Minimum number of seconds that halftime lasts even if team intros are active
 // mp_only_cts_rescue_hostages                               bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // mp_overtime_enable                                        bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If a match ends in a tie, use overtime rules to determine winner
@@ -1689,9 +1689,9 @@ If the server is behind NAT, y
 // mp_promoted_item_enabled                                  bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Allow the purchasing of the promoted item.
 // mp_randomspawn                                            int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines whether players are to spawn. 0 = default; 1 = both teams; 2 = Terrorists; 3 = CTs.
 // mp_randomspawn_dist                                       int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If using mp_randomspawn, determines whether to test distance when selecting this spot.
-// mp_randomspawn_los                                        bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If using mp_randomspawn, determines whether to test Line of Sight when spawning.
+// mp_randomspawn_los                                        bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // If using mp_randomspawn, determines whether to test Line of Sight when spawning.
 // mp_require_gun_use_to_acquire                             bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // Whether guns must be +used to acquire or default is touch-to-pickup
-// mp_respawn_immunitytime                                   float32  4                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds after respawn immunity lasts. Set to negative value to disable warmup immunity.
+// mp_respawn_immunitytime                                   float32  -1                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds after respawn immunity lasts. Set to negative value to disable warmup immunity.
 // mp_respawn_on_death_ct                                    bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // When set to 1, counter-terrorists will respawn after dying.
 // mp_respawn_on_death_t                                     bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // When set to 1, terrorists will respawn after dying.
 // mp_respawnwavetime_ct                                     float32  10                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Time between respawn waves for CTs.
@@ -1715,9 +1715,9 @@ If the server is behind NAT, y
 // mp_retake_t_loadout_light_buy_round                       string   0|2;#GameUI_Retake_…  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // T Loadouts for force buy round when playing bomb site retake.
 // mp_retake_t_loadout_upgraded_pistol_round                 string   0|2;#GameUI_Retake_…  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // T Loadouts for upgraded pistol round when playing bomb site retake.
 // mp_round_restart_delay                                    float32  7                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Number of seconds to delay before restarting a round after a win
-// mp_roundtime                                              float32  5                     FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many minutes each round takes.
-// mp_roundtime_defuse                                       float32  0                     FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many minutes each round of Bomb Defuse takes. If 0 then use mp_roundtime instead.
-// mp_roundtime_hostage                                      float32  0                     FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many minutes each round of Hostage Rescue takes. If 0 then use mp_roundtime instead.
+// mp_roundtime                                              float32  1.92                  FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many minutes each round takes.
+// mp_roundtime_defuse                                       float32  1.92                  FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many minutes each round of Bomb Defuse takes. If 0 then use mp_roundtime instead.
+// mp_roundtime_hostage                                      float32  1.92                  FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // How many minutes each round of Hostage Rescue takes. If 0 then use mp_roundtime instead.
 // mp_shoot_dropped_grenades                                 bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Dropped grenades detonate when shot.
 // mp_shorthanded_cash_bonus_ignore_kicked                   bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines whether kicked players are included in the assessment for short-handedness
 // mp_shorthanded_cash_bonus_round_delay                     int32    2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // number of previous rounds that a team needs to have been shorthanded before they are eligible for the short-handed bonus
@@ -1725,7 +1725,7 @@ If the server is behind NAT, y
 // mp_solid_teammates                                        int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How solid are teammates: 0 = transparent; 1 = fully solid; 2 = can stand on top of heads
 // mp_spawnprotectiontime                                    int32    5                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Kick players who team-kill within this many seconds of a round restart.
 // mp_spectators_max                                         int32    2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many spectators are allowed in a match.
-// mp_starting_losses                                        int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines what the initial loss streak is.
+// mp_starting_losses                                        int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines what the initial loss streak is.
 // mp_startmoney                                             int32    800                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // amount of money each player gets when they reset
 // mp_suicide_penalty                                        bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // Punish players for suicides
 // mp_t_default_grenades                                     string                         FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The default grenades that the Ts will spawn with.	To give multiple grenades, separate each weapon class with a space like this: 'weapon_molotov weapon_hegrenade'
@@ -1763,9 +1763,9 @@ If the server is behind NAT, y
 // mp_teamscore_1                                            int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // A non-empty string for best-of-N maps won by the first team.
 // mp_teamscore_2                                            int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // A non-empty string for best-of-N maps won by the second team.
 // mp_teamscore_max                                          int32    0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // How many maps to win the series (bo3 max=2; bo5 max=3; bo7 max=4)
-// mp_technical_timeout_duration_s                           int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds is a full technical timeout?
-// mp_technical_timeout_per_team                             int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many technical timeouts are there per team?
-// mp_timelimit                                              float32  5                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // game time per map in minutes
+// mp_technical_timeout_duration_s                           int32    120                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many seconds is a full technical timeout?
+// mp_technical_timeout_per_team                             int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How many technical timeouts are there per team?
+// mp_timelimit                                              float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // game time per map in minutes
 // mp_tkpunish                                               int32    0                     FCVAR_GAMEDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Will TK'ers and team damagers be punished in the next round?  {0=no,  1=yes}
 // mp_tournament                                             bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED
 // mp_tournament_whitelist                                   string   item_whitelist.txt    FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL  // Specifies the item whitelist file to use.
@@ -1778,8 +1778,8 @@ If the server is behind NAT, y
 // mp_warmup_offline_enabled                                 bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Whether or not to do a warmup period at the start of a match in an offline (bot) match.
 // mp_warmup_online_enabled                                  bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Whether or not to do a warmup period at the start of an online match.
 // mp_warmup_pausetimer                                      int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Set to 1 to stay in warmup indefinitely. Set to 0 to resume the timer.
-// mp_warmuptime                                             float32  30                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How long the warmup period lasts. Changing this value resets warmup.
-// mp_warmuptime_all_players_connected                       float32  0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Warmup time to use when all players have connected. 0 to disable.
+// mp_warmuptime                                             float32  120                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // How long the warmup period lasts. Changing this value resets warmup.
+// mp_warmuptime_all_players_connected                       float32  15                    FCVAR_GAMEDLL|FCVAR_RELEASE  // Warmup time to use when all players have connected. 0 to disable.
 // mp_warmuptime_match_cancelled                             float32  5                     FCVAR_GAMEDLL|FCVAR_RELEASE  // Warmup time to use when the match will be cancelled (eg. due to a live VAC ban).
 // mp_weapon_next_owner_touch_time                           float32  1.3                   FCVAR_GAMEDLL|FCVAR_CHEAT|FCVAR_RELEASE
 // mp_weapon_prev_owner_touch_time                           float32  1.5                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT|FCVAR_RELEASE
@@ -1790,7 +1790,7 @@ If the server is behind NAT, y
 // mp_weapons_allow_rifles                                   int32    -1                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines which team, if any, can purchase Rifles. -1 = any; 0 = non; 2 = Ts; 3 = CTs.
 // mp_weapons_allow_smgs                                     int32    -1                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines which team, if any, can purchase SMGs. -1 = any; 0 = non; 2 = Ts; 3 = CTs.
 // mp_weapons_allow_typecount                                int32    5                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines how many purchases of each weapon type allowed per player per round (0 to disallow purchasing, -1 to have no limit).
-// mp_weapons_allow_zeus                                     int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines how many Zeus purchases a player can make per round (0 to disallow, -1 to have no limit).
+// mp_weapons_allow_zeus                                     int32    5                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Determines how many Zeus purchases a player can make per round (0 to disallow, -1 to have no limit).
 // mp_weapons_max_gun_purchases_per_weapon_per_match         int32    -1                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Max number of times a player may purchase any weapon per match
 // mp_weaponstay                                             bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_NOTIFY
 // mp_win_panel_display_time                                 float32  3                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The amount of time to show the win panel between matches / halfs
@@ -2165,7 +2165,7 @@ If the server is behind NAT, y
 // panorama_console_max_autocomplete                         int32    100                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // panorama_console_max_history                              int32    100                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // panorama_console_max_lines                                int32    2000                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
-// panorama_console_position_and_size                        string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE
+// panorama_console_position_and_size                        string   564.30|64.80|1000.0…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // panorama_content_size_fixes                               bool     true                  FCVAR_DEVELOPMENTONLY  // Fix content size issues
 // panorama_daisy_wheel                                      string   ABXY                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Daisy wheel input mode: RS | ABXY
 // panorama_dash_gap_ratio                                   float32  0.5                   FCVAR_DEVELOPMENTONLY
@@ -2321,7 +2321,7 @@ If the server is behind NAT, y
 // player_nevershow_communityservermessage                   string   0                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // player_ping_token_cooldown                                float32  20                    FCVAR_GAMEDLL|FCVAR_CHEAT|FCVAR_RELEASE  // Cooldown for how long it takes for a player's ping token to refresh allowing them to ping again (they get 5 tokens).
 // player_survival_list_10_0_303                             string   mg_dz_blacksite,mg_…  FCVAR_CLIENTDLL|FCVAR_ARCHIVE
-// player_teamplayedlast                                     int32    2                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
+// player_teamplayedlast                                     int32    3                     FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_PER_USER
 // player_use_radius                                         float32  80                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_CHEAT
 // player_wargames_list2_10_0_0                              string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE
 // population_distribution_debug                             float32  0                     FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_REPLICATED
@@ -3340,7 +3340,7 @@ If the server is behind NAT, y
 // soundscape_message                                        bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // soundscape_radius_debug                                   bool     false                 FCVAR_CLIENTDLL|FCVAR_CHEAT  // Prints current volume of radius sounds
 // soundscape_update_include_bots                            bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CHEAT  // Enable to calculate soundscape audio params for bots.
-// soundsystem_device_used                                   string   扬声器 (4- USB Audio D…  FCVAR_DEVELOPMENTONLY  // Sound device in use (changing this does not change the soundsystem).
+// soundsystem_device_used                                   string   扬声器 (6- USB Audio D…  FCVAR_DEVELOPMENTONLY  // Sound device in use (changing this does not change the soundsystem).
 // soundsystem_update_async                                  bool     true                  FCVAR_DEVELOPMENTONLY
 // sparseshadowtree_cascade_mask                             int32    4                     FCVAR_DEVELOPMENTONLY  // Bitfield describing which cascades to generate/use SST for. (OR'd 1UL<<cascadeIndex, default is 1UL<<2 only, i.e. just cascade 2)
 // sparseshadowtree_copy_to_shadow_atlas_ps                  bool     true                  FCVAR_DEVELOPMENTONLY  // Copy layer from CS output to shadow atlas uses PS copy (vs CopyTexture).
@@ -3377,7 +3377,7 @@ If the server is behind NAT, y
 // spec_chasedistancespeed                                   float32  144                   FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // Chase cam's ideal distance from target
 // spec_death_panel_replay_position                          float32  0.75                  FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL
 // spec_freeze_deathanim_time                                float32  0.8                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // The time that the death cam will spend watching the player's ragdoll before going into the freeze death cam.
-// spec_freeze_time                                          float32  3                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Time spend frozen in observer freeze cam.
+// spec_freeze_time                                          float32  2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Time spend frozen in observer freeze cam.
 // spec_freeze_time_lock                                     float32  1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Time players are prevented from skipping the freeze cam
 // spec_freeze_traveltime                                    float32  0.3                   FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Time taken to zoom in to frame a target in observer freeze cam.
 // spec_glow_decay_time                                      float32  2                     FCVAR_CLIENTDLL|FCVAR_RELEASE  // Time to decay glow from 1.0 to spec_glow_silent_factor after spec_glow_full_time.
@@ -3434,7 +3434,7 @@ If the server is behind NAT, y
 // sv_air_max_wishspeed                                      float32  30                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_airaccelerate                                          float32  12                    FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_allchat                                                bool     true                  FCVAR_GAMEDLL|FCVAR_NOTIFY|FCVAR_RELEASE  // Players can receive all other players' text chat, no death restrictions
-// sv_allow_annotations_access_level                         int32    0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // 0:off | 1: view-only | 2: edit.
+// sv_allow_annotations_access_level                         int32    1                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // 0:off | 1: view-only | 2: edit.
 // sv_allow_approximate_spawns                               bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Test spawn points for occupancy. Fall back to placing players in the nearest empty space instead of overlapping.
 // sv_allow_ground_weapon_pickup                             bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
 // sv_allow_switching_weapon_handedness                      bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
@@ -3450,7 +3450,7 @@ If the server is behind NAT, y
 // sv_auto_cstrafe_sequence_length                           int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // The length of sequential counter-strafe attempts evaluated relative to the success threshold. Input automation detection considers the best sequence within the larger attempt window.
 // sv_auto_cstrafe_success_threshold                         int32    1                     FCVAR_GAMEDLL|FCVAR_RELEASE  // The minimum number of successful counter-strafes within a best sequence that will trigger input automation detection. The number of successes that trigger input automation detection is interpolated between the success threshold and a 'perfect' sequence (al
 // sv_auto_cstrafe_upper_overlap_pct_threshold               float32  0                     FCVAR_GAMEDLL|FCVAR_RELEASE  // The percentage of overlapping attempts in the attempt window below which input automation detection is triggered when all counter-strafes in a sequence are successes.
-// sv_auto_full_alltalk_during_warmup_half_end               bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // When enabled will automatically turn on full all talk mode in warmup, at halftime and at the end of the match
+// sv_auto_full_alltalk_during_warmup_half_end               bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // When enabled will automatically turn on full all talk mode in warmup, at halftime and at the end of the match
 // sv_autobunnyhopping                                       bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Players automatically re-jump while holding jump button
 // sv_autobuyammo                                            bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Enable automatic ammo purchase when inside buy zones during buy periods
 // sv_autoexec_mapname_cfg                                   bool     false                 FCVAR_GAMEDLL|FCVAR_RELEASE  // Execute a mapname cfg file on the server automatically in custom game modes that require it.
@@ -3508,7 +3508,7 @@ If the server is behind NAT, y
 // sv_csgo_shoot_verify                                      bool     false                 FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED
 // sv_csgo_shoot_verify_on_attack_only                       bool     true                  FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED  // Only run lag compensation error check when primary attack goes down.
 // sv_damage_prediction_allowed                              bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
-// sv_deadtalk                                               bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Dead players can speak (voice, text) to the living
+// sv_deadtalk                                               bool     true                  FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_NOTIFY|FCVAR_REPLICATED|FCVAR_RELEASE  // Dead players can speak (voice, text) to the living
 // sv_debug_client_not_in_pvs                                bool     false                 FCVAR_GAMEDLL|FCVAR_CHEAT  // If set, draw failed client PVS checks with red box
 // sv_debug_overlays_bandwidth                               int32    65536                 FCVAR_RELEASE  // Broadcast server debug overlays traffic
 // sv_debug_overlays_broadcast                               bool     false                 FCVAR_NOTIFY|FCVAR_CHEAT|FCVAR_RELEASE  // Broadcast server debug overlays
@@ -3571,7 +3571,7 @@ If the server is behind NAT, y
 // sv_grenade_collision_sphere_radius                        float32  2                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE
 // sv_grenade_trajectory_prac_pipreview                      bool     false                 FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Shows grenade trajectory practice picture-in-picture preview.
 // sv_grenade_trajectory_prac_trailtime                      float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Shows grenade trajectory practice visualization for this number of seconds.
-// sv_grenade_trajectory_time_spectator                      float32  0                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Length of time grenade trajectory remains visible as a spectator.
+// sv_grenade_trajectory_time_spectator                      float32  4                     FCVAR_GAMEDLL|FCVAR_CLIENTDLL|FCVAR_REPLICATED|FCVAR_RELEASE  // Length of time grenade trajectory remains visible as a spectator.
 // sv_guardian_extra_equipment_ct                            string                         FCVAR_GAMEDLL|FCVAR_RELEASE  // Extra starting equipment for CT players in guardian modes
 // sv_guardian_extra_equipment_t                             string                         FCVAR_GAMEDLL|FCVAR_RELEASE  // Extra starting equipment for Terrorist players in guardian modes
 // sv_guardian_refresh_ammo_for_items_on_waves               string                         FCVAR_GAMEDLL|FCVAR_RELEASE  // List of additional weapons to refill ammo on waves.
@@ -3915,7 +3915,7 @@ If the server is behind NAT, y
 // tv_chatgroupsize                                          int32    0                     FCVAR_RELEASE  // Set the default chat group size
 // tv_chattimelimit                                          float32  0.2                   FCVAR_RELEASE  // Limits spectators to chat only every n seconds
 // tv_debug                                                  int32    0                     FCVAR_RELEASE  // SourceTV debug info.
-// tv_delay                                                  int32    120                   FCVAR_GAMEDLL|FCVAR_RELEASE  // SourceTV broadcast delay in seconds
+// tv_delay                                                  int32    105                   FCVAR_GAMEDLL|FCVAR_RELEASE  // SourceTV broadcast delay in seconds
 // tv_delay1                                                 int32    15                    FCVAR_GAMEDLL|FCVAR_RELEASE  // SourceTV[instance 1] broadcast delay in seconds
 // tv_delaymapchange                                         bool     true                  FCVAR_GAMEDLL|FCVAR_RELEASE  // Delays map change until broadcast is complete
 // tv_deltacache                                             int32    2                     FCVAR_RELEASE  // Enable delta entity bit stream cache
@@ -3989,7 +3989,7 @@ If the server is behind NAT, y
 // ui_lobby_draft_enabled                                    bool     false                 FCVAR_CLIENTDLL|FCVAR_RELEASE
 // ui_mainmenu_bkgnd_movie_C2AEBB5E                          string   de_cache              FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE  // Main menu background movie
 // ui_nearbylobbies_filter3                                  string   competitive           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// ui_news_last_read_link                                    string   687522235410285288    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_news_last_read_link                                    string   687524885344290673    FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_news_last_read_link2                                   string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_notification_tb_snooze                                 string                         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_party_msg_sound_enabled                                bool     true                  FCVAR_CLIENTDLL|FCVAR_RELEASE  // When enabled, lobby messages will play a short sound
@@ -4021,7 +4021,7 @@ If the server is behind NAT, y
 // ui_playsettings_maps_listen_competitive                   string   mg_de_dust2           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_deathmatch                    string   mg_de_dust2           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_gungameprogressive            string   mg_ar_baggage         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
-// ui_playsettings_maps_listen_retakes                       string   mg_de_dust2           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
+// ui_playsettings_maps_listen_retakes                       string   mg_de_mirage          FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_rush                          string   mg_rush_001           FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_listen_scrimcomp2v2                  string   mg_de_inferno         FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
 // ui_playsettings_maps_official_casual                      string   mg_casualalpha        FCVAR_CLIENTDLL|FCVAR_ARCHIVE|FCVAR_RELEASE
@@ -4584,47 +4584,9 @@ Format: find_ent_index <index>
 // demo_writemetafile                                        FCVAR_DEVELOPMENTONLY|FCVAR_DONTRECORD  // save current meta file demo_<version>.meta file for use in demo upconversion.
 // demolist                                                  FCVAR_RELEASE  // Print demo sequence list.
 // demoui                                                    FCVAR_CLIENTDLL|FCVAR_RELEASE  // Show/hide demo playback ui
-// dev_botpath                                               FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_cmd                                                   FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_echo                                                  FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_entfire                                               FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_eyetrace                                              FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_fadein                                                FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_fadeout                                               FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_flashbang                                             FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_flycam                                                FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_glow                                                  FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_grenadecam                                            FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_grenadedmg                                            FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_grenadeguide                                          FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_hud                                                   FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_huds                                                  FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_huds_off                                              FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_instructor                                            FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_list                                                  FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_money                                                 FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_precache                                              FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_printProjectiles                                      FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_reinit                                                FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_roundtime                                             FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_say                                                   FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_scale                                                 FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_selfdmgblock                                          FCVAR_GAMEDLL|FCVAR_CHEAT
 // dev_send_gc_message                                       FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // <msgid> Send a blank body message with a given ID to gc for routing tests
 // dev_send_gc_message_server                                FCVAR_DEVELOPMENTONLY|FCVAR_GAMEDLL  // <msgid> Send a blank body message with a given ID to gc for routing tests
-// dev_setroundtime                                          FCVAR_GAMEDLL|FCVAR_CHEAT
 // dev_simulate_gcdown                                       FCVAR_DEVELOPMENTONLY|FCVAR_CLIENTDLL  // <state> Turn on/off simulated GC communications failure (GC is down in a way that we know it is down)
-// dev_slide                                                 FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_sound                                                 FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_spawn                                                 FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_spawnGrenadeProjectile                                FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_spawnprobe                                            FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_spawnutility                                          FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_teleport                                              FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_tracePlayerOrigin                                     FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_traceinput                                            FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_unglow                                                FCVAR_GAMEDLL|FCVAR_CHEAT
-// dev_version                                               FCVAR_GAMEDLL|FCVAR_CHEAT
 // differences                                               FCVAR_RELEASE  // Show all convars which are not at their default values (optional restricted to specific flags).
 // disable_priority_boost                                    FCVAR_DEVELOPMENTONLY  // Disable focus based priority boost
 // disconnect                                                FCVAR_RELEASE  // Disconnect from server

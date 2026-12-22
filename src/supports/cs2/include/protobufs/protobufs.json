@@ -8704,8 +8704,8 @@
       "fields": {
         "path": { "offset": 16, "number": 1, "has_bit": -1, "type": 5, "label": 3 },
         "source_file": { "offset": 0, "number": 2, "has_bit": -1, "type": 9, "label": 1 },
-        "begin": { "offset": 2866778400, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
-        "end": { "offset": 32762, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
+        "begin": { "offset": 1775543680, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
+        "end": { "offset": 32766, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
       }
     }
   },
@@ -8997,8 +8997,8 @@
       "fields": {
         "path": { "offset": 16, "number": 1, "has_bit": -1, "type": 5, "label": 3 },
         "source_file": { "offset": 0, "number": 2, "has_bit": -1, "type": 9, "label": 1 },
-        "begin": { "offset": 4025200944, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
-        "end": { "offset": 32762, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
+        "begin": { "offset": 3736515072, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
+        "end": { "offset": 32766, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
       }
     },
     "C2S_CONNECT_SameProcessCheck": {
@@ -10959,8 +10959,8 @@
       "fields": {
         "path": { "offset": 16, "number": 1, "has_bit": -1, "type": 5, "label": 3 },
         "source_file": { "offset": 0, "number": 2, "has_bit": -1, "type": 9, "label": 1 },
-        "begin": { "offset": 3167392656, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
-        "end": { "offset": 32762, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
+        "begin": { "offset": 3333265024, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
+        "end": { "offset": 32766, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
       }
     },
     "NetMessageSplitscreenUserChanged": {
@@ -20316,8 +20316,8 @@
       "fields": {
         "path": { "offset": 16, "number": 1, "has_bit": -1, "type": 5, "label": 3 },
         "source_file": { "offset": 0, "number": 2, "has_bit": -1, "type": 9, "label": 1 },
-        "begin": { "offset": 2909250896, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
-        "end": { "offset": 32762, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
+        "begin": { "offset": 1818011008, "number": 3, "has_bit": -1, "type": 5, "label": 1 },
+        "end": { "offset": 32766, "number": 4, "has_bit": -1, "type": 5, "label": 1 }
       }
     }
   }

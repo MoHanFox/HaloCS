@@ -56,13 +56,16 @@ add_library(HaloForCS2 SHARED
         ${IMGUI_IMPL_DIR}/imgui_impl_dx11.cpp
         src/halo/hook/hooks/player/CreateMoveHook.cpp
         src/halo/hook/hooks/player/CreateMoveHook.h
+        src/halo/hook/hooks/player/WriteSubtickHook.cpp
+        src/halo/hook/hooks/player/WriteSubtickHook.h
+        src/halo/hook/hooks/player/SerializeHook.cpp
+        src/halo/hook/hooks/player/SerializeHook.h
         src/halo/hook/hooks/render/ViewHook.cpp
         src/halo/hook/hooks/render/ViewHook.h
         src/halo/feature/ThirdPersonSettings.h
-        src/halo/feature/modules/combot/AntiAim.cpp
-        src/halo/feature/modules/combot/AntiAim.h
         src/halo/feature/modules/combot/AimBot.cpp
-        src/halo/feature/modules/render/AAVisual.cpp
+        src/halo/feature/prediction/ShotPredictor.cpp
+        src/halo/feature/prediction/ShotPredictor.h
 )
 
 target_include_directories(HaloForCS2 PRIVATE

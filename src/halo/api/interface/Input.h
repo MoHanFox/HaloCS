@@ -190,9 +190,9 @@ static_assert(sizeof(ICUserCmd) == 0x98, "ICUserCmd 大小变了");
 // 有它才能让 API 签名自解释，也防止别人随手传个 void* 进来。
 struct ICCSGOInput {};
 
-// CreateMove_State / WriteSubtickFromEntry（client.dll + 0xCF7CF0）的第一个参数，
-// 按 DWORD 下标排布。函数会把它拷进 CCSGOInputHistoryEntryPB，
-// 那份记录就是服务端做延迟补偿和命中判定的依据。
+// WriteSubtickFromEntry 的第一个参数，按 DWORD 下标排布。
+// 函数会把它拷进 CCSGOInputHistoryEntryPB，那份记录就是服务端做延迟补偿
+// 和命中判定的依据；静默瞄准可以在 WriteSubtickFromEntry 里写这份角度。
 struct IInputState {
     std::uint32_t renderTickCount;      // [0]  → history +0x60
     std::uint32_t renderTickFraction;   // [1]  → history +0x64

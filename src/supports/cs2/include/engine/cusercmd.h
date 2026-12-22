@@ -1,4 +1,4 @@
-// cusercmd.h  -  CS2 build 14201  -  cs2-sdk.com
+// cusercmd.h  -  CS2 build 14202  -  cs2-sdk.com
 // The client's command object (one per tick). Embeds the CCSGOUserCmdPB that is serialised to the server and the live CInButtonState. Lives in a 150-entry ring per controller.
 // Module: client.dll. Offsets drift between builds - regenerate after a CS2 update.
 #pragma once
