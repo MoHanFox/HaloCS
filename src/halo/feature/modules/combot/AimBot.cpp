@@ -3,6 +3,7 @@
 //
 #include <imgui.h>
 #include <windows.h>
+#include <cmath>
 #include <mutex>
 
 #include "src/halo/api/api.h"
@@ -16,6 +17,9 @@
 class AimBotTest : public IModule {
 public:
     AimBotTest() : IModule("AimBotTest") {}
+
+    bool NeedsSerialize() const override { return enabled && silent && wantAim; }
+    bool NeedsWriteSubtick() const override { return enabled && silent && wantAim; }
 
     void OnWriteSubtick(IInputState* state) override {
         if (!silent || !wantAim || !state) { return; }
@@ -125,7 +129,21 @@ private:
             if (userCmd && userCmd->base()) { tick = userCmd->base()->client_tick; }
             if (tick <= 0) { tick = GetLocalTickBase() + 1; }
 
-            if (IsWeaponReadyToFire(tick) && GetTickCount64() >= predictionRetryAt) {
+            // 引擎可能为 subtick 重跑同一条命令；同一 tick、同一目标时复用
+            // 预测结果，避免把 seed/spread 引擎调用重复打很多遍。
+            const bool sameTick = (tick == cachedPredictionTick);
+            const bool sameTarget = sameTick && cachedPredictionValid
+                    && std::fabs(targetPitch - cachedTargetPitch) < 0.01f
+                    && std::fabs(YawDelta(cachedTargetYaw, targetYaw)) < 0.01f;
+
+            if (sameTarget) {
+                aimPitch = cachedSilentPitch;
+                aimYaw = cachedSilentYaw;
+                aimRoll = cachedSilentRoll;
+                aimHasRoll = true;
+                predictedDirection = cachedPredictedDirection;
+                predicted = true;
+            } else if (IsWeaponReadyToFire(tick) && GetTickCount64() >= predictionRetryAt) {
                 static LARGE_INTEGER frequency{};
                 if (frequency.QuadPart == 0) { QueryPerformanceFrequency(&frequency); }
 
@@ -149,6 +167,15 @@ private:
                     aimHasRoll = true;
                     predictedDirection = result.finalDirection;
                     predicted = true;
+
+                    cachedPredictionTick = tick;
+                    cachedTargetPitch = targetPitch;
+                    cachedTargetYaw = targetYaw;
+                    cachedSilentPitch = aimPitch;
+                    cachedSilentYaw = aimYaw;
+                    cachedSilentRoll = aimRoll;
+                    cachedPredictedDirection = predictedDirection;
+                    cachedPredictionValid = true;
                 }
             }
         }
@@ -445,6 +472,16 @@ private:
     static constexpr double kPredictionBudgetMs = 3.0;
     static constexpr ULONGLONG kPredictionBackoffMs = 500;
     ULONGLONG predictionRetryAt = 0;
+
+    // 同一个 tick 内引擎可能重跑命令；缓存预测结果，避免重复调引擎函数。
+    int cachedPredictionTick = 0;
+    float cachedTargetPitch = 0.0f;
+    float cachedTargetYaw = 0.0f;
+    bool cachedPredictionValid = false;
+    float cachedSilentPitch = 0.0f;
+    float cachedSilentYaw = 0.0f;
+    float cachedSilentRoll = 0.0f;
+    Vec3 cachedPredictedDirection{};
 
     // PRE 改过的那条输入历史，POST 还原
     IInputState* savedEntry = nullptr;

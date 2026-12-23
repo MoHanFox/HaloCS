@@ -10,7 +10,6 @@
 #include "src/halo/HaloCS.h"
 #include "src/halo/api/interface/Input.h"
 #include "src/halo/utils/memory/PatternScan.h"
-#include "src/halo/utils/memory/Pointer.h"
 
 using SerializeFn = char(__fastcall*)(void* a1, void* cmd);
 
@@ -27,14 +26,16 @@ struct AngleSnap {
     cmd::QAngle value;
 };
 
-static constexpr int kMaxAngleSnaps = 64;
+// 历史条数上限是 128，再加主视角；快照必须覆盖全部要还原的角度。
+static constexpr int kMaxAngleSnaps = 160;
 
 static int CollectAngleSnaps(ICUserCmd* cmd, AngleSnap* snaps) {
     int count = 0;
 
+    // 这些指针来自引擎自己的 CUserCmd/历史数组，热路径不再对每条做
+    // VirtualQuery；那会让静默瞄准每 tick 产生几十次内核转换。
     auto add = [&](cmd::QAngle* angles) {
         if (!angles || count >= kMaxAngleSnaps) { return; }
-        if (!IsReadableRange(angles, sizeof(cmd::QAngle))) { return; }
 
         for (int i = 0; i < count; ++i) {
             if (snaps[i].ptr == angles) { return; }
@@ -51,8 +52,13 @@ static int CollectAngleSnaps(ICUserCmd* cmd, AngleSnap* snaps) {
 }
 
 static char __fastcall Hooked_Serialize(void* a1, void* cmdPtr) {
+    // 没有模块要改发包时直接透传，不碰指针校验和角度快照。
+    if (!HaloCS::Modules().HasSerializeConsumer()) {
+        return original_Serialize(a1, cmdPtr);
+    }
+
     auto* cmd = static_cast<ICUserCmd*>(cmdPtr);
-    if (!cmd || !IsUsablePointer(cmd)) {
+    if (!cmd) {
         return original_Serialize(a1, cmdPtr);
     }
 

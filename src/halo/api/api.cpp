@@ -4,7 +4,6 @@
 #include <windows.h>
 
 #include "src/halo/utils/memory/PatternScan.h"
-#include "src/halo/utils/memory/Pointer.h"
 #include "src/supports/cs2/include/engine/ccsgoinput.h"
 #include "src/supports/cs2/include/impl/entity_system.hpp"
 #include "src/supports/cs2/include/offsets/offsets.hpp"
@@ -73,7 +72,8 @@ bool IsOnGround_LocalPlayer() {
 }
 
 IInputState* GetInputState(ICCSGOInput* input) {
-    if (!input || !IsUsablePointer(input)) { return nullptr; }
+    // 热路径不做 VirtualQuery：input 来自 CreateMove，历史数组来自引擎。
+    if (!input) { return nullptr; }
 
     auto* bytes = reinterpret_cast<unsigned char*>(input);
 
@@ -81,19 +81,17 @@ IInputState* GetInputState(ICCSGOInput* input) {
     if (count <= 0 || count > kMaxInputHistory) { return nullptr; }
 
     void* array = *reinterpret_cast<void**>(bytes + kInputHistoryArray);
-    if (!IsUsablePointer(array)) { return nullptr; }
+    if (!array) { return nullptr; }
 
     // 最新一条在末尾，就是这一 tick 的状态
     auto* entry = static_cast<unsigned char*>(array) + kInputHistoryStride * (count - 1);
-    return IsUsablePointer(entry) ? reinterpret_cast<IInputState*>(entry) : nullptr;
+    return reinterpret_cast<IInputState*>(entry);
 }
 
 void SetLocalViewAngles(float pitch, float yaw) {
     if (!csClient) { return; }
 
     auto* view = reinterpret_cast<float*>(csClient + CCSGOInput::kInstance_rva + CCSGOInput::m_angViewAngles);
-    if (!IsUsablePointer(view)) { return; }
-
     view[0] = pitch;
     view[1] = yaw;
 }
@@ -151,7 +149,6 @@ bool GetLocalViewAngles(float& pitch, float& yaw) {
     if (!csClient) { return false; }
 
     auto* view = reinterpret_cast<float*>(csClient + CCSGOInput::kInstance_rva + CCSGOInput::m_angViewAngles);
-    if (!IsUsablePointer(view)) { return false; }
 
     pitch = view[0];
     yaw = view[1];
@@ -230,7 +227,7 @@ client::CCSPlayerController* LocalController() {
 
     auto* controller = *reinterpret_cast<client::CCSPlayerController**>(
             csClient + offsets::client::LocalPlayerController);
-    if (!controller || !IsUsablePointer(controller)) { return nullptr; }
+    if (!controller || reinterpret_cast<uintptr_t>(controller) <= 0x10000) { return nullptr; }
 
     return controller;
 }
@@ -240,10 +237,10 @@ client::C_CSWeaponBase* ActiveWeapon() {
     if (!pawn) { return nullptr; }
 
     auto* services = reinterpret_cast<client::C_BasePlayerPawn*>(pawn)->m_pWeaponServices();
-    if (!services || !IsUsablePointer(services)) { return nullptr; }
+    if (!services) { return nullptr; }
 
     auto* weapon = services->m_hActiveWeapon().Get();
-    if (!weapon || !IsUsablePointer(weapon)) { return nullptr; }
+    if (!weapon) { return nullptr; }
 
     return reinterpret_cast<client::C_CSWeaponBase*>(weapon);
 }
@@ -270,7 +267,7 @@ bool GetWeaponShotState(WeaponShotState& out) {
 
     // 武器数据（子弹数量）。读不到就按单弹丸处理，武器类型判断仍由 item index 完成任务。
     auto* vdata = *reinterpret_cast<client::CCSWeaponBaseVData**>(weaponBytes + kWeaponVDataOffset);
-    if (vdata && IsUsablePointer(vdata)) {
+    if (vdata) {
         const int bullets = vdata->m_nNumBullets();
         out.numBullets = bullets > 0 && bullets <= 32 ? bullets : 1;
     }
@@ -306,7 +303,7 @@ bool GetAimPunch(Vec3& out) {
     if (!pawn) { return false; }
 
     auto* services = pawn->m_pAimPunchServices();
-    if (!services || !IsUsablePointer(services)) { return false; }
+    if (!services) { return false; }
 
     const auto getAimPunch = GetAimPunchCall();
     if (!getAimPunch) { return false; }
@@ -378,7 +375,6 @@ bool GetViewMatrix(float out[16]) {
     if (!csClient || !out) { return false; }
 
     auto* matrix = reinterpret_cast<const float*>(csClient + offsets::client::ViewMatrix);
-    if (!IsReadableRange(matrix, sizeof(float) * 16)) { return false; }
 
     for (int i = 0; i < 16; ++i) {
         if (!IsFinite(matrix[i])) { return false; }
@@ -388,7 +384,7 @@ bool GetViewMatrix(float out[16]) {
 }
 
 bool GetEntityEyePosition(client::C_BaseEntity* entity, Vec3& out) {
-    if (!entity || !IsUsablePointer(entity)) { return false; }
+    if (!entity) { return false; }
 
     Vec3 origin{};
     if (!GetEntityOrigin(entity, origin)) { return false; }
@@ -397,7 +393,6 @@ bool GetEntityEyePosition(client::C_BaseEntity* entity, Vec3& out) {
     // 里实际是 3 个连续 float；社区和本地 dump 都按 Vector 读取。
     constexpr std::ptrdiff_t kViewOffset = 0xF60;
     auto* modelBytes = reinterpret_cast<const unsigned char*>(entity);
-    if (!IsReadableRange(modelBytes + kViewOffset, sizeof(float) * 3)) { return false; }
 
     auto* offset = reinterpret_cast<const float*>(modelBytes + kViewOffset);
     if (!IsFinite(offset[0]) || !IsFinite(offset[1]) || !IsFinite(offset[2])) { return false; }

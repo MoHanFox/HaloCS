@@ -15,8 +15,14 @@ struct CGameEntitySystem {
     static constexpr int          kChunkSize         = 512;
     static constexpr int          kMaxEntities       = 32768;
 
+    // 目标扫描每个 tick 会查 64 个槽位，不能每次 GetModuleHandleA。
+    static HMODULE GetClientModule() noexcept {
+        static HMODULE client = GetModuleHandleA("client.dll");
+        return client;
+    }
+
     static int GetHighestEntityIndex() noexcept {
-        auto client = reinterpret_cast<uintptr_t>(GetModuleHandleA("client.dll"));
+        auto client = reinterpret_cast<uintptr_t>(GetClientModule());
         if (!client) return 0;
         auto es = *reinterpret_cast<uintptr_t*>(client + offsets::client::GameEntitySystem);
         if (!es) return 0;
@@ -24,14 +30,14 @@ struct CGameEntitySystem {
     }
 
     static client::CCSPlayerController* GetLocalPlayer() noexcept {
-        auto client = reinterpret_cast<uintptr_t>(GetModuleHandleA("client.dll"));
+        auto client = reinterpret_cast<uintptr_t>(GetClientModule());
         if (!client) return nullptr;
         return *reinterpret_cast<client::CCSPlayerController**>(client + offsets::client::LocalPlayerController);
     }
 
     static client::CEntityIdentity* GetIdentityByIndex(int index) noexcept {
         if (index < 0) return nullptr;
-        auto client = reinterpret_cast<uintptr_t>(GetModuleHandleA("client.dll"));
+        auto client = reinterpret_cast<uintptr_t>(GetClientModule());
         if (!client) return nullptr;
         auto entity_system = *reinterpret_cast<uintptr_t*>(client + offsets::client::GameEntitySystem);
         if (!entity_system) return nullptr;

@@ -11,11 +11,33 @@
 #include "src/halo/feature/modules/render/Fov.cpp"
 
 void ModuleManager::Initialization() {
-    Add<Menu>()->SetEnabled(true);;
+    // 注入后默认不画叠加层、不接管输入；按 INS 才打开菜单。
+    Add<Menu>()->SetEnabled(false);
     Add<Bhop>()->SetEnabled(false);;
     Add<Fov>()->SetEnabled(false);;
     Add<AimBotTest>()->SetEnabled(false);
     Add<AutoRecoil>()->SetEnabled(false);
+}
+
+bool ModuleManager::HasAnyEnabled() const {
+    for (auto* module : modules) {
+        if (module && module->IsEnabled()) { return true; }
+    }
+    return false;
+}
+
+bool ModuleManager::HasSerializeConsumer() const {
+    for (auto* module : modules) {
+        if (module && module->IsEnabled() && module->NeedsSerialize()) { return true; }
+    }
+    return false;
+}
+
+bool ModuleManager::HasWriteSubtickConsumer() const {
+    for (auto* module : modules) {
+        if (module && module->IsEnabled() && module->NeedsWriteSubtick()) { return true; }
+    }
+    return false;
 }
 
 void ModuleManager::OnUpdate() {

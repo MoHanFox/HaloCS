@@ -6,6 +6,11 @@ set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# 没有指定构建类型时默认 Release。MSVC 多配置构建不受影响。
+if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 # ---------------------------------------------------------------------------
 # 第三方依赖路径
 # ---------------------------------------------------------------------------

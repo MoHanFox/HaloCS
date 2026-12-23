@@ -33,6 +33,11 @@ class IModule {
         virtual void OnSerialize(ICUserCmd* cmd) {}
         // WriteSubtickFromEntry 把 IInputState 拷进输入历史之前调用。
         virtual void OnWriteSubtick(IInputState* state) { (void)state; }
+
+        // 只有真正需要改发包/输入历史的模块才返回 true；
+        // 钩子先问这一句，没人用就完全跳过快照和内存校验。
+        virtual bool NeedsSerialize() const { return false; }
+        virtual bool NeedsWriteSubtick() const { return false; }
         virtual void OnUpdate() {}
         // 在 ImGui 的 NewFrame 和 Render 之间调用
         virtual void OnRender() {}

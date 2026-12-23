@@ -43,6 +43,8 @@ static void ProcessMouse(RAWINPUT* raw) {
 static UINT WINAPI HookedGetRawInputBuffer(PRAWINPUT pData, PUINT pcbSize, UINT cbSizeHeader) {
     const UINT result = g_originGetRawInputBuffer(pData, pcbSize, cbSizeHeader);
 
+    // 菜单关闭时输入原样交给游戏，不需要遍历/改写 RAWINPUT。
+    if (!CursorIsMenuOpen()) { return result; }
     if (result == 0 || result == static_cast<UINT>(-1) || !pData || !pcbSize || *pcbSize == 0) { return result; }
 
     BYTE* cur = reinterpret_cast<BYTE*>(pData);
@@ -64,6 +66,7 @@ static UINT WINAPI HookedGetRawInputBuffer(PRAWINPUT pData, PUINT pcbSize, UINT 
 static UINT WINAPI HookedGetRawInputData(HRAWINPUT hRawInput, UINT uiCommand, LPVOID pData, PUINT pcbSize, UINT cbSizeHeader) {
     const UINT result = g_originGetRawInputData(hRawInput, uiCommand, pData, pcbSize, cbSizeHeader);
 
+    if (!CursorIsMenuOpen()) { return result; }
     if (result == static_cast<UINT>(-1) || !pData || uiCommand != RID_INPUT) { return result; }
 
     ProcessMouse(reinterpret_cast<RAWINPUT*>(pData));

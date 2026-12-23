@@ -69,7 +69,8 @@ static LRESULT __stdcall WndProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lPa
     if (KeyBindHandleMessage(uMsg, wParam)) { return true; }
 
     // ImGui 先吃一遍：菜单里的点击、滚轮、键盘输入要能生效
-    if (ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam)) { return true; }
+    if (HaloCS::Modules().HasAnyEnabled()
+        && ImGui_ImplWin32_WndProcHandler(hwnd, uMsg, wParam, lParam)) { return true; }
 
     // 模块的开关按键（INS）要能穿过拦截，所以先分发再判断要不要拦
     // bit30 是按键自动重复；文本框有焦点时不分发，否则打字会误触热键
@@ -160,9 +161,16 @@ static HRESULT __stdcall HookedPresent(IDXGISwapChain* _this, UINT a, UINT b) {
     // 窗口过程被游戏装回去了就重新挂，不然输入全进游戏，我们的菜单收不到鼠标
     EnsureWndProc();
 
-    if (g_view) {
+    // 没有任何模块开着（菜单也默认关闭）时，连 ImGui 帧都不建。
+    // 这样注入后不启用功能，叠加层和输入截断都不会碰游戏 Present 路径。
+    if (g_view && HaloCS::Modules().HasAnyEnabled()) {
         ImGui_ImplDX11_NewFrame();
         ImGui_ImplWin32_NewFrame();
+
+        // 菜单关了很久再打开时，后端会把第一帧的 DeltaTime 算得很大；
+        // 压回 60 Hz，避免窗口动画/计时器瞬间跳变。
+        ImGuiIO& io = ImGui::GetIO();
+        if (io.DeltaTime > 0.1f) { io.DeltaTime = 1.0f / 60.0f; }
 
         // 必须在后端 NewFrame 之后：它可能用系统坐标兜底，这里压过它
         CursorUpdate();

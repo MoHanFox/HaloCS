@@ -10,7 +10,6 @@
 #include "src/halo/HaloCS.h"
 #include "src/halo/api/interface/Input.h"
 #include "src/halo/utils/memory/PatternScan.h"
-#include "src/halo/utils/memory/Pointer.h"
 
 using WriteSubtickFromEntryFn = std::int64_t(__fastcall*)(
         IInputState* state, void* entry, char a3, double a4, int a5, void* a6);
@@ -23,7 +22,11 @@ static void* g_target = nullptr;
 
 static std::int64_t __fastcall Hooked_WriteSubtick(
         IInputState* state, void* entry, char a3, double a4, int a5, void* a6) {
-    if (!state || !IsReadableRange(state, sizeof(IInputState))) {
+    // 没有模块需要写输入历史时直接透传，不碰指针校验。
+    if (!HaloCS::Modules().HasWriteSubtickConsumer()) {
+        return original_WriteSubtick(state, entry, a3, a4, a5, a6);
+    }
+    if (!state) {
         return original_WriteSubtick(state, entry, a3, a4, a5, a6);
     }
 
